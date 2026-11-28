@@ -13,7 +13,10 @@ const basePath = pagesBasePath();
 
 const nextConfig: NextConfig = {
   output: "export",
-  images: { unoptimized: true },
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+  },
   trailingSlash: true,
   ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   devIndicators: false,
