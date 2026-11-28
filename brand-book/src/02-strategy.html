@@ -1,0 +1,498 @@
+
+<nav class="nav" aria-label="Brand book parts">
+  <div class="wrap">
+    <a class="nav-mark" href="#top"><i aria-hidden="true"></i><b>KOFI MANJI</b></a>
+    <ol>
+      <li><a class="p" href="#a"><span>A</span>Strategy</a></li>
+      <li><a class="p" href="#b"><span>B</span>Identity</a></li>
+      <li><a class="p" href="#c"><span>C</span>Packaging</a></li>
+      <li><a class="p" href="#d"><span>D</span>Spaces</a></li>
+      <li><a class="p" href="#e"><span>E</span>Digital</a></li>
+      <li><a class="p" href="#f"><span>F</span>Applications</a></li>
+      <li><a class="p" href="#g"><span>G</span>Governance</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header id="top" class="bg-earth on-dark cover">
+<style>
+.cover{overflow:hidden}
+.cover .wrap{padding-block:clamp(56px,9vw,120px) clamp(40px,6vw,72px);display:grid;gap:56px}
+@media(min-width:960px){.cover .wrap{grid-template-columns:7fr 5fr;align-items:end;gap:72px}}
+.cover .mark{background:var(--tan);max-width:640px}
+.cover-meta{display:grid;gap:28px}
+.cover-meta dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:.88rem}
+.cover-meta dt{color:rgba(241,233,214,.6)}
+.cover-line{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--line-d);padding-top:20px;color:rgba(241,233,214,.7)}
+</style>
+  <div class="wrap">
+    <div>
+      <p class="label" style="color:var(--tan);margin-bottom:clamp(40px,6vw,72px)">Brand identity, visual direction &amp; brand experience</p>
+      <span class="mark" role="img" aria-label="Kofi Manji logo, toasted tan on earth brown"></span>
+    </div>
+    <div class="cover-meta">
+      <p class="d d-m it" style="color:var(--ivory)">Every bean has an origin. Every origin has a story.</p>
+      <dl>
+        <dt>Edition</dt><dd>02 · 28 November 2026</dd>
+        <dt>Supersedes</dt><dd>Brand identity working master v1.0 (27 Nov 2026) and the digital identity draft</dd>
+        <dt>For</dt><dd>Designers, photographers, printers, packaging and interior vendors, marketing teams and partners</dd>
+      </dl>
+    </div>
+    <div class="cover-line label"><span>Kudubgram · Nandpur · Koraput · Odisha</span><span class="num">≈ 1,400 m</span></div>
+  </div>
+</header>
+
+<!-- HOW TO READ -->
+<section class="ch" id="read" style="border-top:0">
+<style>
+.legend{display:grid;gap:2px;margin-top:36px}
+@media(min-width:760px){.legend{grid-template-columns:repeat(3,1fr)}}
+.legend>div{background:var(--white);padding:22px 22px 24px}
+.legend p{margin-top:12px;font-size:.92rem}
+.src li{display:grid;grid-template-columns:1fr;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.src li{grid-template-columns:15rem 1fr 7rem}}
+.src b{font-weight:600}
+.src .s{font-size:.9rem;color:var(--smoke)}
+.contents{display:grid;gap:0 40px}
+@media(min-width:760px){.contents{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.contents{grid-template-columns:repeat(4,1fr)}}
+.contents a{display:block;text-decoration:none;padding:18px 0;border-top:1px solid var(--roast)}
+.contents a:hover .d-s{color:var(--clay)}
+.contents small{display:block;margin-top:8px;font-size:.82rem;color:var(--smoke);line-height:1.5}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t">
+        <p class="ch-n label">Before you start</p>
+        <h2 class="d d-l">How to read this book.</h2>
+      </div>
+      <p class="ch-i lede muted">Kofi Manji is a young company with one collection on the market. This book separates what is fixed from what is proposed, so nobody prints a guess.</p>
+    </div>
+
+    <div class="legend">
+      <div><span class="tag t-c">Confirmed</span><p>Taken from the approved logo files, the Origin Theory presentation or the live website. Use as written.</p></div>
+      <div><span class="tag t-p">Proposed</span><p>A recommendation from this book. Use it as the working standard, but the owners can change it.</p></div>
+      <div><span class="tag t-q">To confirm</span><p>Missing information. Never fill it in on packaging, print or the website until the owners supply it. In mockups it looks like <span class="tbd">this</span>.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Phase 1: what was reviewed</h3><span class="label muted">Discovery</span></div>
+      <ul class="src">
+        <li><b>Final logo artwork</b><span class="s">Three JPEGs in <code>gallery/</code>: clay on ivory, copper on roast black, tan on earth brown. This is the approved stacked wordmark with the bean as the O. Colours in this book were sampled from these files.</span><span class="tag t-c">Primary source</span></li>
+        <li><b>Origin Theory presentation</b><span class="s">Seven-page PDF in <code>gallery/</code>. It covers the product, origin, producer, process, storage, grading, roasting plan and the brand line. Every product fact in this book comes from it.</span><span class="tag t-c">Primary source</span></li>
+        <li><b>Kofi Manji website</b><span class="s">A Next.js static site with six pages. Fraunces and Inter type, an ivory and earth palette, WhatsApp ordering, a B2B supply enquiry and short factual copy. This book takes its fonts and voice from the site.</span><span class="tag t-c">Primary source</span></li>
+        <li><b>Brand identity working master v1.0</b><span class="s"><code>Kofi_Manji_Final_Brand_Identity.html</code>. Its palette, pillars and governance rules are sound and are carried forward here. Its fonts (Playfair Display, DM Sans and Italianno) are <em>superseded</em> by the website's Fraunces and Inter.</span><span class="tag t-p">Refined</span></li>
+        <li><b>Digital identity draft</b><span class="s"><code>kofi_manji_digital_identity.html</code>. An earlier forest-green direction, now retired.</span><span class="tag t-p">Retired</span></li>
+        <li><b>Earlier packaging renders</b><span class="s">The illustrated green and terracotta bags. They make claims the current documents do not support: 250 g, medium roast, chocolate and nut notes, "ethically sourced". Those claims are retired. The woven band and the drawn botanicals are kept as graphic reference.</span><span class="tag t-q">Claims retired</span></li>
+        <li><b>KOFI MANJI.pdf (251 MB)</b><span class="s">This file is image-only and could not be rendered here. If it holds anything that contradicts this book, it needs to be reviewed by hand.</span><span class="tag t-q">Not reviewed</span></li>
+        <li><b>Voice note, 21 Nov 2026</b><span class="s"><code>gallery/WhatsApp Ptt … .ogg</code>. It could not be transcribed here. If it carries a decision, add it to the open-questions list in Part G.</span><span class="tag t-q">Not reviewed</span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Contents</h3><span class="label muted">Seven parts · deliverables A–G</span></div>
+      <div class="contents">
+        <a href="#a"><span class="label clay">A</span><p class="d d-s" style="margin-top:8px">Brand strategy</p><small>Facts, foundation, positioning, audiences, personality, voice, tagline, story framework</small></a>
+        <a href="#b"><span class="label clay">B</span><p class="d d-s" style="margin-top:8px">Identity</p><small>Logo system, colour, typography, visual language, iconography, grids, photography</small></a>
+        <a href="#c"><span class="label clay">C</span><p class="d d-s" style="margin-top:8px">Packaging</p><small>Architecture, hierarchy, retail bag, green sack, labels, seals, materials, print</small></a>
+        <a href="#d"><span class="label clay">D</span><p class="d d-s" style="margin-top:8px">Physical spaces</p><small>Retail, booths in three sizes, interiors, signage, lighting</small></a>
+        <a href="#e"><span class="label clay">E</span><p class="d d-s" style="margin-top:8px">Digital</p><small>Website language, interface kit, social, WhatsApp, email, ads</small></a>
+        <a href="#f"><span class="label clay">F</span><p class="d d-s" style="margin-top:8px">Applications</p><small>Stationery, documents, uniforms, merchandise, delivery, vehicle, signage</small></a>
+        <a href="#g"><span class="label clay">G</span><p class="d d-s" style="margin-top:8px">Experience &amp; governance</p><small>Customer journey, asset checklist, approvals, future range, open questions</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART A -->
+<section id="a" class="part bg-roast on-dark">
+  <div class="wrap">
+    <div class="part-grid">
+      <p class="letter" aria-hidden="true">A</p>
+      <div class="stack-l">
+        <p class="label" style="color:var(--tan)">Part A · Brand strategy</p>
+        <h2 class="d d-l">What Kofi Manji stands for.</h2>
+        <p class="lede muted">The whole brand rests on one advantage. Kofi Manji knows exactly where its coffee comes from, and it can prove it. Everything below follows from that.</p>
+      </div>
+    </div>
+    <div class="rule" role="presentation"></div>
+  </div>
+</section>
+
+<!-- A1 FACTS -->
+<section class="ch" id="a1">
+<style>
+.facts{display:grid;grid-template-columns:1fr;border-top:1px solid var(--roast)}
+@media(min-width:760px){.facts{grid-template-columns:1fr 1fr;column-gap:48px}}
+.facts div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.facts dt{color:var(--smoke);font-size:.8rem;letter-spacing:.04em;padding-top:2px}
+.gaps li{display:grid;grid-template-columns:1fr;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.gaps li{grid-template-columns:16rem 1fr}}
+.gaps b{font-weight:600}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A1 · Discovery</p><h2 class="d d-l">The confirmed record.</h2></div>
+      <p class="ch-i lede muted">These facts come from the Origin Theory presentation and the website. Product copy, packaging and sales material may state them without further checks.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Brand name</dt><dd><b>Kofi Manji</b>, with ™ on the logo artwork</dd></div>
+      <div><dt>Collection</dt><dd><b>Origin Theory</b>, the first premium limited-edition collection</dd></div>
+      <div><dt>Coffee</dt><dd>Single-origin Arabica</dd></div>
+      <div><dt>Origin</dt><dd>Kudubgram, Nandpur, Koraput, Odisha</dd></div>
+      <div><dt>Elevation</dt><dd class="num">About 1,400 metres</dd></div>
+      <div><dt>Growing</dt><dd>Natural shade-grown plantation under silver oak, jackfruit, mango and fig</dd></div>
+      <div><dt>Producer</dt><dd>Chandrama Pangi, a tribal woman coffee producer from Koraput. Kofi Manji buys fresh cherry directly from her.</dd></div>
+      <div><dt>Harvest</dt><dd>Hand-picked</dd></div>
+      <div><dt>Processing</dt><dd>Done at Kofi Manji's own facility: pulped, then fermented in tanks for <span class="num">42 hours</span>, washed, and sun-dried on yards for about <span class="num">12 days</span></dd></div>
+      <div><dt>Moisture</dt><dd class="num">Target 11.5% before storage</dd></div>
+      <div><dt>Storage</dt><dd>Kept in parchment, with moisture monitored, and hulled only when an order arrives</dd></div>
+      <div><dt>Grading</dt><dd>By machine for larger orders, by hand for smaller ones</dd></div>
+      <div><dt>Products</dt><dd>Green Arabica beans and roasted Arabica beans</dd></div>
+      <div><dt>Roasting</dt><dd>Through a partner commercial roastery. Kofi Manji has no roasting unit of its own.</dd></div>
+      <div><dt>Roast profiles</dt><dd>Light, medium and dark are <em>planned</em></dd></div>
+      <div><dt>Selling today</dt><dd>WhatsApp ordering on every page, and a supply enquiry for roasters, cafés, hotels and retailers</dd></div>
+    </dl>
+
+    <div class="sub">
+      <div class="sub-h"><h3>What is missing, or in conflict</h3><span class="tag t-q">To confirm</span></div>
+      <ul class="gaps">
+        <li><b>The name: "Coffee" or "Kofi"</b><span>The brief says <em>Coffee Manji</em>, but every logo file, document and web page says <b>Kofi Manji</b>. This book uses Kofi Manji. Please also confirm what "Manji" means, because it is the start of the brand story and no document explains it.</span></li>
+        <li><b>Robusta</b><span>The brief mentions it, but no source document does. It appears in this book only as a possible future product (G4).</span></li>
+        <li><b>Commercial facts</b><span>Missing: pack weights, prices, the roast profiles on sale today, the partner roastery's name, cup notes, roast-date and best-before policy, grind options, and whole-bean versus ground.</span></li>
+        <li><b>Legal and regulatory details</b><span>Missing: registered company name and address, FSSAI licence number, GSTIN, customer-care contact, and trademark status. The logo carries ™, so use ® only after registration.</span></li>
+        <li><b>Contact</b><span>The website has no email, phone or WhatsApp number set yet (<code>src/lib/content.ts</code>), so the WhatsApp buttons fall back to the contact page.</span></li>
+        <li><b>Producer consent</b><span>We need written agreement from Chandrama Pangi on how her name, story and image are used, and whether she is paid or credited when they are.</span></li>
+        <li><b>Master artwork</b><span>The logo exists only as JPEG and recovered PNG files. Vector masters (SVG, PDF and AI) are needed before any large-format, foil, embroidery or signage work.</span></li>
+        <li><b>Image provenance</b><span>Several website images have not been confirmed as Kudubgram photographs. See B6 before using any image in print or advertising.</span></li>
+        <li><b>The woven band</b><span>The ikat-style border on the earlier bags is used across the website. Confirm where the pattern comes from and that it can be used, then redraw it as vector.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- A2 FOUNDATION -->
+<section class="ch bg-paper" id="a2">
+<style>
+.story{display:grid;gap:40px}
+@media(min-width:960px){.story{grid-template-columns:5fr 6fr;gap:72px;align-items:start}}
+.story figure{aspect-ratio:3/4}
+.story .d{font-size:clamp(1.5rem,2.4vw,2.05rem);line-height:1.3;letter-spacing:-.015em;font-weight:420;font-variation-settings:"SOFT" 60,"opsz" 36;text-wrap:pretty}
+.pvm{display:grid;gap:28px;margin-top:clamp(56px,7vw,96px)}
+@media(min-width:760px){.pvm{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.pvm{grid-template-columns:repeat(4,1fr)}}
+.pvm .q{font-size:1.18rem}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A2 · Foundation</p><h2 class="d d-l">Overview, story, purpose.</h2></div>
+      <p class="ch-i lede muted"><b>Overview.</b> Kofi Manji is a coffee company in Koraput, Odisha. It buys Arabica cherry directly from a named producer, processes it at its own facility, and sells it green, or roasted through a partner.</p>
+    </div>
+    <div class="story">
+      <figure class="ph"><img src="assets/picking.jpg" alt="A woman picking ripe coffee cherry by hand among shade-grown Arabica bushes." loading="lazy"></figure>
+      <div class="stack-l">
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag t-p">Proposed brand story</span><span class="tag t-c">Every fact in it is confirmed</span></div>
+        <p class="d">In Kudubgram, about 1,400 metres up in the Koraput hills, Arabica grows under silver oak, jackfruit, mango and fig. Chandrama Pangi picks it by hand.</p>
+        <p class="d">Kofi Manji buys that cherry from her directly and takes it to its own yard. It is pulped and fermented for forty-two hours, washed, then dried in the sun for about twelve days until it reaches 11.5% moisture.</p>
+        <p class="d">Then it waits in its parchment until someone orders it. Only then is it hulled and graded, and sold green or roasted.</p>
+        <p class="d" style="color:var(--clay)">One village, one producer, and every step written down. That is what Kofi Manji sells.</p>
+        <p class="small muted">Use this text for the website "Our story" page, the back of the bag in shortened form, company profiles and press. Do not add adjectives the facts cannot support.</p>
+      </div>
+    </div>
+
+    <div class="pvm">
+      <div class="block"><p class="label clay">Purpose</p><p class="q" style="margin-top:12px">To put Koraput, and the people who grow its coffee, back on the bag by name.</p></div>
+      <div class="block"><p class="label clay">Vision · 10 years</p><p class="q" style="margin-top:12px">To make "Koraput" an origin people ask for by name, and Kofi Manji the company that made it known.</p></div>
+      <div class="block"><p class="label clay">Mission</p><p class="q" style="margin-top:12px">To buy cherry directly from named producers, process it carefully and openly, and sell every lot with its full record.</p></div>
+      <div class="block"><p class="label clay">Philosophy</p><p class="q" style="margin-top:12px">Name the place. Name the person. Show the work.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:20px"><span class="tag t-p">Proposed</span>&nbsp; Purpose, vision, mission and philosophy are strategic drafts for the owners to approve.</p>
+  </div>
+</section>
+
+<!-- A3 POSITIONING -->
+<section class="ch" id="a3">
+<style>
+.posmap{position:relative;aspect-ratio:1/1;max-width:520px;width:calc(100% - 28px);border-left:1px solid var(--roast);border-bottom:1px solid var(--roast);margin:10px 0 40px 28px}
+.posmap .ax{position:absolute;font:500 .66rem/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
+.posmap .dot{position:absolute;transform:translate(-50%,50%);display:flex;align-items:center;gap:8px;font-size:.82rem;line-height:1.2;white-space:nowrap}
+.posmap .dot i{width:12px;height:12px;border-radius:50%;background:var(--stone);border:1px solid var(--smoke);flex:none}
+.posmap .km i{width:22px;height:30px;border:0;border-radius:0;background:var(--clay);-webkit-mask:url(assets/bean.png) center/contain no-repeat;mask:url(assets/bean.png) center/contain no-repeat}
+.posmap .km{font-weight:600;color:var(--clay)}
+.posmap .gl{position:absolute;background:var(--line)}
+.usp{background:var(--earth);color:var(--ivory);padding:clamp(28px,4vw,44px)}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A3 · Positioning</p><h2 class="d d-l">Where it sits, and why it wins there.</h2></div>
+      <p class="ch-i lede muted">Most coffee in Indian retail names a region at best. Kofi Manji names a village and a person, and offers the same lot green or roasted.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="posmap" role="img" aria-label="Positioning map. The vertical axis runs from a country or blend to a named village and producer. The horizontal axis runs from roasted only to green and roasted. Kofi Manji sits top right.">
+          <span class="gl" style="left:50%;top:0;bottom:0;width:1px"></span>
+          <span class="gl" style="top:50%;left:0;right:0;height:1px"></span>
+          <span class="ax" style="left:-28px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0">Named village &amp; producer ↑</span>
+          <span class="ax" style="left:-28px;bottom:0;transform:rotate(-90deg);transform-origin:0 0;white-space:nowrap">Country / blend</span>
+          <span class="ax" style="left:0;bottom:-26px">Roasted only</span>
+          <span class="ax" style="right:0;bottom:-26px">Green + roasted →</span>
+          <span class="dot" style="left:18%;bottom:14%"><i></i>Mass-market brands</span>
+          <span class="dot" style="left:22%;bottom:48%"><i></i>Estate brands</span>
+          <span class="dot" style="left:32%;bottom:66%"><i></i>Specialty roasters</span>
+          <span class="dot" style="left:64%;bottom:30%"><i></i>Green traders</span>
+          <span class="dot km" style="left:72%;bottom:84%"><i></i>Kofi Manji</span>
+        </div>
+        <p class="tiny muted">The competitors are categories, not named companies, and their placement is illustrative. Validate it with a market scan before using it externally. <span class="tag t-p">Proposed</span></p>
+      </div>
+      <div class="stack-l">
+        <div class="block">
+          <p class="label clay">Positioning statement</p>
+          <p class="q" style="margin-top:12px;font-size:1.25rem">For coffee drinkers and coffee businesses who want to know exactly where their coffee comes from, Kofi Manji is the Koraput coffee company that traces every lot to one village and one producer. It can do this because it buys the cherry directly and processes it itself.</p>
+        </div>
+        <div class="usp">
+          <p class="label" style="color:var(--tan)">Unique selling proposition</p>
+          <p class="d d-s" style="margin-top:14px">Traceable to the village and the producer, processed in-house, and sold green or roasted from the same lot.</p>
+        </div>
+        <div class="grid g2">
+          <div class="block"><h3>Differentiation</h3><p class="small muted">Few brands combine three things: a named producer, its own processing (42 h, 12 d, 11.5% on record), and both green and roasted formats. The book's visual system turns that record into the look of the brand.</p></div>
+          <div class="block"><h3>What it is not</h3><p class="small muted">Not a café chain, a lifestyle label or a commodity blend. It is also not Brewverse, the separate mobile coffee-cart concept. The two brands never share assets.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A4 AUDIENCES -->
+<section class="ch bg-white" id="a4">
+<style>
+.persona{display:flex;flex-direction:column;gap:14px;padding:26px 24px 28px;background:var(--ivory);border-top:3px solid var(--clay)}
+.persona.b2b{border-top-color:var(--earth)}
+.persona dl{display:grid;gap:10px;font-size:.88rem}
+.persona dt{font:600 .64rem/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--smoke);margin-bottom:3px}
+.aud{display:grid;gap:2px;grid-template-columns:1fr}
+@media(min-width:760px){.aud{grid-template-columns:repeat(3,1fr)}}
+.aud>div{background:var(--paper);padding:20px 22px}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A4 · Audiences</p><h2 class="d d-l">Who it is for.</h2></div>
+      <p class="ch-i lede muted">There are two markets: people who drink it and businesses that sell or roast it. The website already speaks to both: WhatsApp ordering for drinkers, the supply enquiry for businesses.</p>
+    </div>
+    <div class="aud">
+      <div><p class="label clay">Primary · D2C</p><p style="margin-top:10px">Home brewers in Indian cities who read the bag and want something they can trace, plus people buying a meaningful gift from Odisha.</p></div>
+      <div><p class="label clay">Primary · B2B</p><p style="margin-top:10px">Specialty roasters buying green coffee, cafés and hotels buying roasted coffee, and gourmet retailers, as the website's supply page sets out.</p></div>
+      <div><p class="label clay">Secondary</p><p style="margin-top:10px">Corporate gifting, Odisha tourism and hospitality, food writers and coffee educators who shape opinion about Indian origins.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Personas</h3><span class="tag t-p">Illustrative · test with real buyers</span></div>
+      <div class="grid g4">
+        <article class="persona">
+          <p class="label clay">D2C</p><h3 class="d d-s">The curious home brewer</h3>
+          <dl>
+            <div><dt>Context</dt><dd>Owns a French press or pour-over and buys online or through WhatsApp.</dd></div>
+            <div><dt>Needs</dt><dd>Roast date, brew guidance and a straight answer on where the coffee is from.</dd></div>
+            <div><dt>Motivation</dt><dd>Discovery, and a story worth telling at the table.</dd></div>
+            <div><dt>Barrier</dt><dd>Unclear price, unclear freshness, slow replies.</dd></div>
+          </dl>
+        </article>
+        <article class="persona b2b">
+          <p class="label" style="color:var(--earth)">B2B · Green</p><h3 class="d d-s">The specialty roaster</h3>
+          <dl>
+            <div><dt>Context</dt><dd>Roasts for its own label and samples before it buys.</dd></div>
+            <div><dt>Needs</dt><dd>Process record, moisture, grading method, samples, lot size and lead time.</dd></div>
+            <div><dt>Motivation</dt><dd>A traceable Indian origin to put on its own menu.</dd></div>
+            <div><dt>Barrier</dt><dd>Lots that vary, and no specification sheet.</dd></div>
+          </dl>
+        </article>
+        <article class="persona b2b">
+          <p class="label" style="color:var(--earth)">B2B · Roasted</p><h3 class="d d-s">The café or hotel buyer</h3>
+          <dl>
+            <div><dt>Context</dt><dd>Buys monthly and serves the coffee to guests.</dd></div>
+            <div><dt>Needs</dt><dd>The same roast every time, reliable supply, trade pricing and a menu story.</dd></div>
+            <div><dt>Motivation</dt><dd>A local, credible origin that sets their menu apart.</dd></div>
+            <div><dt>Barrier</dt><dd>Running out of stock, and a profile that is never agreed in writing.</dd></div>
+          </dl>
+        </article>
+        <article class="persona">
+          <p class="label clay">D2C · Gift</p><h3 class="d d-s">The Odisha gift-giver</h3>
+          <dl>
+            <div><dt>Context</dt><dd>Buys for family, clients or visitors.</dd></div>
+            <div><dt>Needs</dt><dd>Beautiful packaging and a story that travels with the gift.</dd></div>
+            <div><dt>Motivation</dt><dd>Pride in place, and something no one else will bring.</dd></div>
+            <div><dt>Barrier</dt><dd>No gift format yet.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A5 CHARACTER -->
+<section class="ch bg-earth on-dark" id="a5">
+<style>
+.traits{display:grid;gap:0;grid-template-columns:1fr}
+@media(min-width:760px){.traits{grid-template-columns:repeat(5,1fr)}}
+.traits div{padding:22px 18px 24px 0;border-top:1px solid var(--line-d)}
+@media(min-width:760px){.traits div{border-top:0;border-left:1px solid var(--line-d);padding:6px 18px 10px}}
+.traits .d{font-size:1.7rem;color:var(--ivory)}
+.traits p{font-size:.86rem;margin-top:8px}
+.isnot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.isnot span{font-size:.82rem;padding:6px 12px;border:1px solid var(--line-d);border-radius:40px;color:rgba(241,233,214,.7);text-decoration:line-through;text-decoration-color:rgba(227,154,140,.8)}
+.values{display:grid;gap:24px}
+@media(min-width:760px){.values{grid-template-columns:repeat(5,1fr)}}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A5 · Character</p><h2 class="d d-l">Personality, archetype, values, promise.</h2></div>
+      <p class="ch-i lede muted">Kofi Manji should sound like the person on the drying yard who knows every number and is glad to explain them.</p>
+    </div>
+    <p class="label" style="color:var(--tan);margin-bottom:18px">Personality</p>
+    <div class="traits">
+      <div><p class="d">Grounded</p><p class="muted">Rooted in one real place. Speaks from it.</p></div>
+      <div><p class="d">Exact</p><p class="muted">Uses numbers before adjectives. 42 hours, not "a long time".</p></div>
+      <div><p class="d">Warm</p><p class="muted">Credits people by name and welcomes questions.</p></div>
+      <div><p class="d">Unhurried</p><p class="muted">Lets the coffee wait in parchment, and lets the layout breathe.</p></div>
+      <div><p class="d">Proud, quietly</p><p class="muted">Confident in Koraput without shouting about it.</p></div>
+    </div>
+    <div class="isnot" aria-label="Kofi Manji is not"><span>Rustic kitsch</span><span>Luxury-aloof</span><span>Preachy about ethics</span><span>Trend-chasing</span><span>Generic café</span></div>
+
+    <div class="sub split">
+      <div class="stack">
+        <p class="label" style="color:var(--tan)">Archetype · Proposed</p>
+        <p class="d d-m">The Sage, <span class="it">with a Caregiver's warmth.</span></p>
+      </div>
+      <div class="stack muted">
+        <p>The Sage wins through knowledge others do not have. Kofi Manji's edge is a full record of village, producer, ferment, drying and moisture, and the website already leads with it.</p>
+        <p>A Sage alone can turn cold and technical. The Caregiver undertone brings it back to people: Chandrama Pangi is named, and buyers are guided rather than lectured.</p>
+        <p>In practice, every claim comes with its proof, and every piece of proof comes with a person or a place.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <p class="label" style="color:var(--tan);margin-bottom:18px">Values</p>
+      <div class="values">
+        <div class="block"><h3>Provenance</h3><p class="small muted">Say where the coffee is from, down to the village.</p></div>
+        <div class="block"><h3>Credit</h3><p class="small muted">Name the people whose work it is.</p></div>
+        <div class="block"><h3>Care</h3><p class="small muted">Handle every stage with attention, from tank to parchment to grading.</p></div>
+        <div class="block"><h3>Candour</h3><p class="small muted">Say what is planned as planned. Never claim what cannot be shown.</p></div>
+        <div class="block"><h3>Patience</h3><p class="small muted">Hull to order, and grow at the pace quality allows.</p></div>
+      </div>
+    </div>
+
+    <div class="sub" style="text-align:center;padding-block:clamp(20px,4vw,48px)">
+      <p class="label" style="color:var(--tan)">Brand promise</p>
+      <p class="d d-l it" style="margin:22px auto 0;max-width:18ch">We will always tell you where it came from and what we did to it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A6 VOICE -->
+<section class="ch" id="a6">
+<style>
+.tone{display:grid;gap:2px}
+@media(min-width:760px){.tone{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.tone{grid-template-columns:repeat(5,1fr)}}
+.tone div{background:var(--paper);padding:20px 18px}
+.tone .bar{height:4px;background:var(--stone);margin:12px 0 14px;position:relative}
+.tone .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--clay)}
+.tag-ex li{display:grid;grid-template-columns:1fr;gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.tag-ex li{grid-template-columns:1.2fr 2fr .7fr;align-items:baseline}}
+.tag-ex .d{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.sf{display:grid;gap:2px}
+@media(min-width:760px){.sf{grid-template-columns:repeat(5,1fr)}}
+.sf div{background:var(--earth);color:var(--ivory);padding:22px 18px 24px;position:relative}
+.sf div:nth-child(2){background:var(--brew)} .sf div:nth-child(3){background:var(--clay)} .sf div:nth-child(4){background:var(--copper)} .sf div:nth-child(5){background:var(--tan);color:var(--roast)}
+.sf .d{font-size:1.6rem}
+.sf p{font-size:.84rem;margin-top:10px;opacity:.88}
+</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-t"><p class="ch-n label">A6 · Verbal identity</p><h2 class="d d-l">Messaging, voice and tone.</h2></div>
+      <p class="ch-i lede muted">The website already has the voice: short declarative sentences with numbers doing the persuading. This chapter writes that voice down so every channel keeps it.</p>
+    </div>
+
+    <div class="split">
+      <div class="stack-l">
+        <div class="block"><p class="label clay">Brand line · Confirmed</p><p class="d d-m" style="margin-top:12px">Every bean has an origin. Every origin has a story.</p></div>
+        <div class="block"><p class="label clay">Positioning line · Proposed</p><p class="d d-s" style="margin-top:12px">Arabica from one village in Koraput, traced to the hands that picked it.</p></div>
+      </div>
+      <div>
+        <p class="label clay" style="margin-bottom:12px">Message hierarchy</p>
+        <div class="tw"><table>
+          <thead><tr><th>Level</th><th>Message</th><th>Proof</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Origin</td><td>One village, Kudubgram in Koraput</td><td class="num">≈1,400 m, shade-grown</td></tr>
+            <tr><td>2 · Person</td><td>Bought as cherry from Chandrama Pangi</td><td>Direct purchase</td></tr>
+            <tr><td>3 · Process</td><td>Washed and sun-dried at our own facility</td><td class="num">42 h · 12 d · 11.5%</td></tr>
+            <tr><td>4 · Freshness</td><td>Kept in parchment and hulled to order</td><td>Order-based hulling</td></tr>
+            <tr><td>5 · Choice</td><td>Green to roast yourself, or roasted and ready</td><td>Two formats, one lot</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Voice rules</h3><span class="label muted">From the live website copy</span></div>
+      <div class="dd">
+        <div class="yes"><h4>Write like this</h4><ul>
+          <li class="q">"Fermented 42 hours. Sun-dried about 12 days."</li>
+          <li class="q">"Bought as cherry from Chandrama Pangi."</li>
+          <li class="q">"Three roast profiles are in development."</li>
+          <li class="q">"Green if you roast it yourself. Roasted if you want it ready for the cup."</li>
+        </ul></div>
+        <div class="no"><h4>Not like this</h4><ul>
+          <li class="q">"Expertly crafted using time-honoured artisanal methods."</li>
+          <li class="q">"Ethically sourced from local communities." (unproven)</li>
+          <li class="q">"Rich notes of chocolate and caramel." (no cupping on record)</li>
+          <li class="q">"India's finest premium luxury coffee experience."</li>
+        </ul></div>
+      </div>
+      <p class="small muted" style="margin-top:16px">Sentences of 12 words or fewer for headlines. Give numbers with their units. Name places in order from small to large: Kudubgram, Nandpur, Koraput, Odisha. Say "partner roastery", never "our roastery". Use Indian English spelling (colour, flavour).</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Tone by channel</h3><span class="label muted">Bar = warmth</span></div>
+      <div class="tone">
+        <div><p class="label">Packaging</p><div class="bar"><i style="width:45%"></i></div><p class="small">Calm, factual and complete. The bag is the record.</p></div>
+        <div><p class="label">Website</p><div class="bar"><i style="width:55%"></i></div><p class="small">Editorial and clear. It explains and invites.</p></div>
+        <div><p class="label">Social</p><div class="bar"><i style="width:75%"></i></div><p class="small">Closer and more seasonal. It shows the yard, the weather and the work.</p></div>
+        <div><p class="label">WhatsApp</p><div class="bar"><i style="width:85%"></i></div><p class="small">Friendly, brief and fast. Always answer the question first.</p></div>
+        <div><p class="label">B2B</p><div class="bar"><i style="width:35%"></i></div><p class="small">Precise and specification-first. Give volumes, dates and terms.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Tagline exploration</h3><span class="tag t-p">Recommendation</span></div>
+      <ul class="tag-ex">
+        <li><span class="label clay">Keep · brand line</span><span class="d">Every bean has an origin. Every origin has a story.</span><span class="small muted">Already on the documents and the site, and true for every future lot.</span></li>
+        <li><span class="label clay">Add · short sign-off</span><span class="d">Koraput, named.</span><span class="small muted">Two words for seals, caps and tight spaces.</span></li>
+        <li><span class="label muted">Explored</span><span class="d">Traced to the tree.</span><span class="small muted">Strong, but it promises tree-level tracing for every lot.</span></li>
+        <li><span class="label muted">Explored</span><span class="d">One village. One cup.</span><span class="small muted">Breaks once a second village joins the range.</span></li>
+        <li><span class="label muted">Explored</span><span class="d">Know the hands.</span><span class="small muted">Warm, but leans on the producer's image. Use it only with consent.</span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Storytelling framework</h3><span class="label muted">Five beats, in this order</span></div>
+      <div class="sf">
+        <div><span class="label">01</span><p class="d" style="margin-top:12px">Place</p><p>Village, elevation and shade trees. Open on the landscape.</p></div>
+        <div><span class="label">02</span><p class="d" style="margin-top:12px">Person</p><p>Who grew and picked it, named and with consent.</p></div>
+        <div><span class="label">03</span><p class="d" style="margin-top:12px">Process</p><p>Pulp, ferment, wash, dry, rest. Give the numbers.</p></div>
+        <div><span class="label">04</span><p class="d" style="margin-top:12px">Proof</p><p>Moisture, grading, parchment, lot record.</p></div>
+        <div><span class="label">05</span><p class="d" style="margin-top:12px">Pour</p><p>The cup, at home, in a café, as a gift.</p></div>
+      </div>
+      <p class="small muted" style="margin-top:16px">Every long-form piece (the website, a company profile, a launch film) follows all five beats. A social post or a shelf talker picks one beat and does it well.</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Long-term growth opportunities</h3><span class="tag t-p">Strategic, not offerings</span></div>
+      <div class="grid g3">
+        <div class="block"><h3>More producers, numbered lots</h3><p class="small muted">"Origin Theory" becomes a series in which each new producer or village is a lot. The brand line scales with it.</p></div>
+        <div class="block"><h3>A green-coffee specification standard</h3><p class="small muted">A one-page lot specification for roasters, which turns traceability into a B2B selling tool.</p></div>
+        <div class="block"><h3>Partner cafés</h3><p class="small muted">A "Kudubgram on the menu" kit for cafés that pour the coffee: table card, menu line and QR code.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
