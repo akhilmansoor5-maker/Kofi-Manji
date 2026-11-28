@@ -1,18 +1,22 @@
 import type { NextConfig } from "next";
 
+/** Project Pages sites are served from /<repo>. User sites (*.github.io) are not. */
+function pagesBasePath() {
+  const fromEnv = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
+  if (fromEnv && fromEnv !== "/") return fromEnv;
+  const repo = process.env.GITHUB_REPOSITORY?.split("/")[1];
+  if (process.env.GITHUB_ACTIONS && repo && !repo.endsWith(".github.io")) return `/${repo}`;
+  return "";
+}
+
+const basePath = pagesBasePath();
+
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      {
-        source: "/our-coffee/odisha-hills-arabica",
-        destination: "/our-coffee/roasted-arabica",
-        permanent: false,
-      },
-    ];
-  },
+  output: "export",
+  images: { unoptimized: true },
+  trailingSlash: true,
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   devIndicators: false,
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     root: process.cwd(),
     rules: {
