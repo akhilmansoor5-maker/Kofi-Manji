@@ -49,40 +49,54 @@ export default function OurCoffeePage() {
         lede={`One lot from ${origin.village}. Green in a 30 kg sack, or roasted at ${roaster.name} and bagged at 250 g.`}
       />
 
-      <section className="grid border-b border-ink/15 md:grid-cols-2">
-        {coffees.map((coffee) => (
-          <Link
-            key={coffee.slug}
-            href={`/our-coffee/${coffee.slug}`}
-            className="group border-ink/15 transition-colors duration-300 hover:bg-sand/40 md:odd:border-r motion-reduce:transition-none"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-              <Image
-                src={coffee.image}
-                alt={coffee.alt}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              />
-            </div>
-            <div className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-              <p className="label text-clay">{coffee.kind}</p>
-              <h2 className="display mt-3 text-[clamp(2rem,7vw,3.2rem)] text-forest">{coffee.name}</h2>
-              <p className="mt-4 font-sans text-2xl font-medium tabular-nums text-forest">
-                {coffee.price}
-                <span className="ml-2 text-base font-normal text-muted">{coffee.priceNote}</span>
-              </p>
-              <p className="mt-2 text-muted">{coffee.weight}</p>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">{coffee.cup}</p>
-              <span className="label mt-6 inline-flex min-h-11 items-center gap-2 text-forest">
-                Open this coffee
-                <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1 motion-reduce:transition-none">
-                  →
+      <section className="bg-cream" aria-labelledby="shelf-heading">
+        <div className="mx-auto max-w-[1600px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-28">
+          <p className="label text-clay">The shelf</p>
+          <div className="mt-5 grid items-end gap-6 border-b border-ink/15 pb-10 lg:grid-cols-12 lg:pb-12">
+            <h2 id="shelf-heading" className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] text-forest lg:col-span-7">
+              Two ways to take the lot home.
+            </h2>
+            <p className="max-w-sm text-[1.05rem] leading-relaxed text-muted lg:col-span-4 lg:col-start-9">
+              One harvest from {origin.village}. The sack if you roast it. The bag if you want the cup.
+            </p>
+          </div>
+        </div>
+
+        <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-2 lg:gap-10 lg:px-12 lg:pb-24 lg:pt-14">
+          {coffees.map((coffee) => (
+            <Link
+              key={coffee.slug}
+              href={`/our-coffee/${coffee.slug}`}
+              className="group bg-paper transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <div className="relative aspect-[5/4] overflow-hidden bg-sand">
+                <Image
+                  src={coffee.image}
+                  alt={coffee.alt}
+                  fill
+                  sizes="(min-width: 768px) 46vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+                <p className="absolute bottom-4 left-4 bg-cream px-3 py-2 font-sans text-lg font-medium tabular-nums text-forest">
+                  {coffee.price}
+                  <span className="ml-2 text-sm font-normal text-muted">{coffee.priceNote}</span>
+                </p>
+              </div>
+              <div className="px-5 py-7 sm:px-7 sm:py-8">
+                <p className="label text-clay">{coffee.kind}</p>
+                <h3 className="display mt-3 text-[clamp(2rem,4vw,2.8rem)] text-forest">{coffee.name}</h3>
+                <p className="mt-2 text-muted">{coffee.weight}</p>
+                <p className="mt-4 max-w-md leading-relaxed text-muted">{coffee.cup}</p>
+                <span className="label mt-6 inline-flex min-h-11 items-center gap-2 text-forest">
+                  Open this coffee
+                  <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1 motion-reduce:transition-none">
+                    →
+                  </span>
                 </span>
-              </span>
-            </div>
-          </Link>
-        ))}
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section id="prepared" className="relative overflow-hidden bg-paper">
