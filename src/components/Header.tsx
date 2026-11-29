@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { nav } from "@/lib/content";
+import { contact, nav } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { Logo } from "./Logo";
 
@@ -76,8 +76,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <Link
-              href="/contact"
+            <a
+              href={
+                contact.whatsapp
+                  ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello Kofi Manji, I would like to order coffee.")}`
+                  : "/contact"
+              }
+              {...(contact.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={cn(
                 "label hidden min-h-11 items-center border px-5 transition-colors sm:inline-flex",
                 onDark
@@ -85,8 +90,8 @@ export function Header() {
                   : "border-forest/30 text-forest hover:bg-forest hover:text-cream",
               )}
             >
-              Enquire
-            </Link>
+              Order
+            </a>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
@@ -134,12 +139,17 @@ export function Header() {
         </nav>
         <div>
           <p className="label text-sage">Odisha, India</p>
-          <Link
-            href="/contact"
+          <a
+            href={
+              contact.whatsapp
+                ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello Kofi Manji, I would like to order coffee.")}`
+                : "/contact"
+            }
+            {...(contact.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="label mt-5 inline-flex min-h-12 items-center bg-cream px-6 text-forest"
           >
-            Enquire
-          </Link>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
     </>

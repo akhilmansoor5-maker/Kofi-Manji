@@ -5,7 +5,7 @@ export function Footer() {
   const hasDetails = Boolean(contact.email || contact.phone || contact.whatsapp);
 
   return (
-    <footer className="bg-forest-deep text-cream">
+    <footer className="bg-forest-deep pb-20 text-cream">
       <div className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

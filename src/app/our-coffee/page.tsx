@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BeanField } from "@/components/BeanField";
 import { PhotoHero } from "@/components/PhotoHero";
-import { coffees, origin, pageMeta } from "@/lib/content";
+import { coffees, origin, pageMeta, roaster } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta(
   "The coffee",
@@ -46,7 +46,7 @@ export default function OurCoffeePage() {
         alt="Jute sacks of parchment coffee beside drying sheets in a hill yard."
         eyebrow={origin.collection}
         title="Green, and roasted."
-        lede={`One lot from ${origin.village}. Green coffee, hulled when you order, or roasted at a partner facility. Kofi Manji does not operate a roastery.`}
+        lede={`One lot from ${origin.village}. Green in a 30 kg sack, or roasted at ${roaster.name} and bagged at 250 g.`}
       />
 
       <section className="grid border-b border-ink/15 md:grid-cols-2">
@@ -68,7 +68,12 @@ export default function OurCoffeePage() {
             <div className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
               <p className="label text-clay">{coffee.kind}</p>
               <h2 className="display mt-3 text-[clamp(2rem,7vw,3.2rem)] text-forest">{coffee.name}</h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">{coffee.summary}</p>
+              <p className="mt-4 font-sans text-2xl font-medium tabular-nums text-forest">
+                {coffee.price}
+                <span className="ml-2 text-base font-normal text-muted">{coffee.priceNote}</span>
+              </p>
+              <p className="mt-2 text-muted">{coffee.weight}</p>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">{coffee.cup}</p>
               <span className="label mt-6 inline-flex min-h-11 items-center gap-2 text-forest">
                 Open this coffee
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1 motion-reduce:transition-none">
@@ -115,14 +120,13 @@ export default function OurCoffeePage() {
       <section className="relative overflow-hidden bg-forest-deep text-cream">
         <BeanField tone="light" />
         <div className="relative mx-auto grid max-w-[1600px] gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-24">
-          <h2 className="display text-[clamp(2rem,4vw,3.4rem)] lg:col-span-5">The roast is still being set.</h2>
+          <h2 className="display text-[clamp(2rem,4vw,3.4rem)] lg:col-span-5">Roasted with a partner.</h2>
           <div className="max-w-xl space-y-6 text-[1.08rem] leading-relaxed text-sand lg:col-span-6 lg:col-start-7">
             <p>
-              Kofi Manji plans to roast with an external commercial facility, and not to run a
-              roasting unit of its own. Three profiles are in development: light, for a cup that
-              still tastes of where it grew; medium, for balance; dark, for a deeper roast.
+              Kofi Manji does not run a roastery. The 250 g bag is roasted medium at {roaster.name},{" "}
+              {roaster.place}, and sold whole bean. A lighter or darker roast can be asked for on
+              WhatsApp.
             </p>
-            <p>None of those profiles has a published cupping note or a pack weight yet.</p>
           </div>
         </div>
       </section>

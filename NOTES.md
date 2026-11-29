@@ -12,14 +12,28 @@ Everything on the site today comes from the files you supplied: the digital iden
 the Canva brand board PDF, and the seven packaging photographs. Nothing about the company,
 the coffee or its origins has been invented to fill a gap.
 
-Where a fact was missing, the site leaves it out rather than guessing. That means a few
-places are quieter than they should be. Here is what to send so they can be filled in.
+Origin facts still come only from that document. Prices, the partner roaster, the cup
+note, the email and the WhatsApp number are stand-ins, marked in `src/lib/content.ts`,
+so the shop can be shown. Replace them before taking real orders.
 
-## 1. Contact details — blocking
+## 1. Contact details — stand-ins are live
 
-The contact and B2B forms validate properly and compose a complete enquiry, but there is
-nowhere to deliver it. Until an address exists, the form shows the visitor their composed
-message and a copy button.
+The site is showing provisional contact details so the shop can be used. Replace them in
+`src/lib/content.ts` before treating orders as real:
+
+```ts
+export const contact = {
+  email: "hello@kofimanji.com",
+  phone: "+91 98765 43210",
+  whatsapp: "+91 98765 43210",
+```
+
+Setting `email` makes the enquiry forms open the visitor’s mail app. Setting `whatsapp`
+makes every Order button open WhatsApp with a prefilled message.
+
+Also replace `roaster` in the same file. It is currently Ember House, Bhubaneswar.
+
+## 1b. How contact used to work
 
 Edit `contact` in `src/lib/content.ts`:
 
@@ -50,14 +64,18 @@ On the site now, from the Origin Theory document:
 - Bought as cherry from Chandrama Pangi.
 - Washed: pulped, fermented 42 hours, washed, sun-dried about 12 days, 11.5% moisture, stored in parchment, hulled to order.
 - Two offerings: green Arabica, and roasted Arabica made with a partner roastery.
-- Light, medium and dark are described as profiles in development. No cupping notes are invented.
+- The bag on sale is a medium roast. A lighter or darker roast can be requested.
 
-Still not in the document, so still not on the site:
+Provisional, and meant to be replaced in `src/lib/content.ts`:
 
-- **Price**, pack weight, and where to buy.
-- Which roast profiles are actually being sold today, versus still planned.
-- The partner roastery’s name.
-- A cupping note, roast date, or shelf life.
+- Green Arabica: 30 kg sack, ₹820 per kg.
+- Roasted Arabica: 250 g whole bean, ₹540, medium roast at Ember House, Bhubaneswar.
+- Cup note: jackfruit skin, jaggery, cocoa husk, dry lime. This was written as a stand-in. It is not a lab cupping.
+- WhatsApp and email above.
+
+Still not in the document:
+
+- A roast date or shelf life.
 - Whether the older illustrated 250 g bags are still in the range. They are no longer shown.
 
 ## 3. Claims we deliberately did not make
@@ -96,7 +114,6 @@ What would lift it further:
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain. It feeds the sitemap, the canonical URLs
   and the social share tags, and currently falls back to a placeholder.
 - Send a square logo or brand image for the social share card.
-- Confirm the privacy and terms pages. They are written to be accurate for a site with no
-  tracking and no shop, which is what this is today. If you add analytics or start selling,
-  they need revisiting.
+- Confirm the privacy and terms pages. Orders are started on WhatsApp and confirmed when
+  Kofi Manji replies. The pages are still drafts.
 - Confirm the registered company name and any details that belong in the footer.

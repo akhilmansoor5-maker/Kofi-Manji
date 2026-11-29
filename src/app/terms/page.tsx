@@ -27,12 +27,10 @@ export default function TermsPage() {
             Product information follows the Origin Theory document: Arabica from {origin.place},
             bought from {origin.producer}, washed, fermented for {origin.fermentHours}, sun-dried
             for {origin.dryDays.toLowerCase()}, and stored at {origin.moisture} moisture. Green
-            coffee is hulled to order. Roasted coffee is made with a partner facility. Light,
-            medium and dark are profiles in development, not finished recipes with cupping notes.
-          </p>
-          <p>
-            The site does not sell coffee and does not confirm price, stock or a delivery date.
-            An enquiry starts a conversation; it is not an order.
+            coffee is hulled to order and listed as a 30 kg sack. Roasted coffee is a 250 g
+            bag, roasted medium with a partner. Prices on the site are opening prices and can change.
+            A message on WhatsApp starts the order. It is confirmed when Kofi Manji replies, not when
+            the button is pressed.
           </p>
         </div>
       </InView>

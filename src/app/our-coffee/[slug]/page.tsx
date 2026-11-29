@@ -33,6 +33,12 @@ async function ProductBody({ params }: { params: Promise<Params> }) {
     brand: { "@type": "Brand", name: "Kofi Manji" },
     category: coffee.kind,
     countryOfOrigin: "IN",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: coffee.slug === "green-arabica" ? "820" : "540",
+      availability: "https://schema.org/InStock",
+    },
   };
 
   return (
@@ -64,6 +70,12 @@ async function ProductBody({ params }: { params: Promise<Params> }) {
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <p className="label text-clay">{coffee.kind}</p>
           <h1 className="display mt-4 text-[clamp(2.8rem,5vw,4.6rem)] text-forest">{coffee.name}</h1>
+          <p className="mt-6 font-sans text-4xl font-medium tabular-nums text-forest">
+            {coffee.price}
+            <span className="ml-2 align-middle text-base font-normal text-muted">{coffee.priceNote}</span>
+          </p>
+          <p className="mt-2 text-muted">{coffee.weight}</p>
+          <p className="mt-6 border-l-2 border-clay pl-4 text-[1.08rem] leading-relaxed">{coffee.cup}</p>
           <p className="mt-6 text-[1.125rem] leading-relaxed">{coffee.detail}</p>
           <dl className="mt-10 border-t border-ink/15">
             {coffee.facts.map(([label, value]) => (
@@ -74,7 +86,7 @@ async function ProductBody({ params }: { params: Promise<Params> }) {
             ))}
           </dl>
           <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap">
-            <WhatsAppButton product={coffee.name}>Order on WhatsApp</WhatsAppButton>
+            <WhatsAppButton product={`${coffee.name}, ${coffee.weight}`}>Order on WhatsApp</WhatsAppButton>
             <Button
               href={`/contact?intent=${coffee.slug === "green-arabica" ? "wholesale" : "product"}`}
               tone="outline"

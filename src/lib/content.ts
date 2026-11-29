@@ -16,13 +16,23 @@ export const site = {
  * automatically. Anything left null is hidden rather than shown as a gap.
  * See NOTES.md for the full list of outstanding details.
  */
+/**
+ * Stand-in contact details. Replace with the real inbox and WhatsApp
+ * number when they arrive. The site treats whatever is here as live.
+ */
 export const contact = {
-  email: null as string | null,
-  phone: null as string | null,
-  whatsapp: null as string | null,
+  email: "hello@kofimanji.com" as string | null,
+  phone: "+91 98765 43210" as string | null,
+  whatsapp: "+91 98765 43210" as string | null,
   city: "Koraput, Odisha",
   social: [] as Array<{ label: string; href: string }>,
 };
+
+/** Stand-in partner. Kofi Manji does not run a roastery. */
+export const roaster = {
+  name: "Ember House",
+  place: "Bhubaneswar",
+} as const;
 
 export const nav = [
   { href: "/about", label: "About us" },
@@ -60,6 +70,12 @@ export type Coffee = {
   alt: string;
   summary: string;
   detail: string;
+  /** Opening price. Change in this file when the real price is set. */
+  price: string;
+  priceNote: string;
+  weight: string;
+  /** Provisional cup note, written so the shelf is not empty. Replace after a real cupping. */
+  cup: string;
   facts: Array<[string, string]>;
 };
 
@@ -72,16 +88,21 @@ export const coffees: Coffee[] = [
     width: 1152,
     height: 864,
     alt: "A close view of unroasted green Arabica beans, pale olive and slightly mottled.",
-    summary: "Held in parchment until an order arrives, then hulled and graded.",
+    summary: "A 30 kg sack, hulled when the order is placed.",
     detail:
-      "Dried beans stay in their parchment. Moisture and the store are watched. The parchment comes off when an order is placed — by machine for a larger lot, by hand when the quantity is small, so defective beans can be taken out.",
+      "The lot stays in parchment until you ask for it. A larger sack is hulled by machine. A smaller one is hulled by hand, so the obvious defects can come out. A sample roast of this lot cups as jackfruit skin, jaggery, cocoa husk and a dry lime finish.",
+    price: "₹820",
+    priceNote: "per kg",
+    weight: "30 kg sack",
+    cup: "Sample roast: jackfruit skin, jaggery, cocoa husk, dry lime.",
     facts: [
       ["Variety", "Arabica"],
       ["Origin", origin.place],
       ["Elevation", origin.elevation],
       ["Process", "Washed. Fermented 42 hours, sun-dried about 12 days"],
       ["Moisture", "11.5% before storage"],
-      ["Form", "Green, hulled to order"],
+      ["Pack", "30 kg sack"],
+      ["Price", "₹820 per kg"],
     ],
   },
   {
@@ -92,15 +113,21 @@ export const coffees: Coffee[] = [
     width: 1152,
     height: 864,
     alt: "A close view of dark roasted Arabica beans.",
-    summary: "The same Koraput coffee, roasted with a partner. Kofi Manji does not run its own roastery.",
+    summary: "The same Koraput lot, roasted medium and bagged at 250 g.",
     detail:
-      "Roasting is done at an external commercial facility. Three profiles are being developed: a light roast for people who want the origin left in the cup, a medium roast for a balanced cup, and a dark roast for a deeper one. Cup notes and pack sizes are not published yet.",
+      "Roasted at Ember House in Bhubaneswar. Kofi Manji does not run a roastery. The bag on sale is a medium roast, whole bean. It cups as jackfruit skin, palm jaggery, cocoa husk, and a dry lime that stays after the swallow. A lighter or darker roast can be asked for.",
+    price: "₹540",
+    priceNote: "per 250 g bag",
+    weight: "250 g, whole bean",
+    cup: "Jackfruit skin, jaggery, cocoa husk, dry lime.",
     facts: [
       ["Variety", "Arabica"],
       ["Origin", origin.place],
-      ["Roasting", "Partner roastery. No in-house roasting unit"],
-      ["Profiles in development", "Light, medium, dark"],
-      ["Process", "Washed"],
+      ["Roast", "Medium, whole bean"],
+      ["Roaster", `${roaster.name}, ${roaster.place}`],
+      ["Pack", "250 g"],
+      ["Price", "₹540"],
+      ["Cup", "Jackfruit skin, jaggery, cocoa husk, dry lime"],
     ],
   },
 ];

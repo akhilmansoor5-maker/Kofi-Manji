@@ -50,9 +50,8 @@ export default function AboutPage() {
               roasted with a partner roastery.
             </p>
             <p>
-              The company does not run its own roastery. Light, medium and dark are profiles in
-              development. Cup notes and pack weights are not published yet. The line on the
-              collection is simple: {origin.line}
+              The company does not run its own roastery. The roasted bag is a medium roast from a
+              partner. The line on the collection is simple: {origin.line}
             </p>
           </div>
         </div>
@@ -89,6 +88,9 @@ export default function AboutPage() {
             >
               <p className="label text-clay">{coffee.kind}</p>
               <h3 className="display mt-3 text-4xl text-forest">{coffee.name}</h3>
+              <p className="mt-4 font-sans text-xl font-medium tabular-nums text-forest">
+                {coffee.price} <span className="text-base font-normal text-muted">{coffee.priceNote}</span>
+              </p>
               <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-muted">{coffee.summary}</p>
               <span className="label mt-6 inline-flex min-h-11 items-center gap-2 text-forest">
                 Open this coffee

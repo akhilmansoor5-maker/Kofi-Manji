@@ -3,6 +3,7 @@ import { Fraunces, Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { OrderBand } from "@/components/OrderBand";
+import { WhatsAppDock } from "@/components/WhatsAppDock";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <OrderBand />
         <Footer />
+        <WhatsAppDock />
       </body>
     </html>
   );

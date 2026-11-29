@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { origin } from "@/lib/content";
+import Link from "next/link";
+import { coffees, origin } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
 const slides = [
@@ -83,16 +84,16 @@ export function HeroCarousel() {
         aria-label="Next photograph"
       />
 
-      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-16 pt-36 sm:px-8 lg:px-12 lg:pb-20">
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-24 sm:px-8 lg:px-12 lg:pb-8">
         <p className="label text-sand">{origin.place}</p>
-        <h1 className="display mt-6 max-w-[14ch] text-[clamp(3.2rem,7vw,6.4rem)]">
+        <h1 className="display mt-3 max-w-[12ch] text-[clamp(2.6rem,5.4vw,5.2rem)]">
           Every bean has an origin.
         </h1>
-        <p className="mt-8 max-w-md text-lg leading-relaxed text-sand">
-          Arabica from {origin.village}, in {origin.district}. Cherries bought from {origin.producer}.
+        <p className="mt-4 max-w-md text-base leading-relaxed text-sand">
+          Arabica from {origin.village}. Bought from {origin.producer}. For sale green, and roasted.
         </p>
 
-        <div className="pointer-events-auto mt-12 flex items-center gap-4">
+        <div className="pointer-events-auto mt-5 flex items-center gap-4">
           <div className="flex gap-2" role="tablist" aria-label="Photographs">
             {slides.map((slide, slideIndex) => (
               <button
@@ -119,6 +120,25 @@ export function HeroCarousel() {
               {paused ? "Play" : "Pause"}
             </button>
           )}
+        </div>
+
+        <div className="pointer-events-auto mt-5 grid border border-cream/30 bg-ink/55 backdrop-blur-md sm:grid-cols-2">
+          {coffees.map((coffee) => (
+            <Link
+              key={coffee.slug}
+              href={`/our-coffee/${coffee.slug}`}
+              className="flex min-h-20 items-center justify-between gap-4 border-cream/25 px-4 py-4 transition-colors hover:bg-cream/10 sm:px-6 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l"
+            >
+              <span>
+                <span className="label text-sand">{coffee.kind}</span>
+                <span className="mt-1 block font-sans text-lg text-cream">{coffee.name}</span>
+              </span>
+              <span className="text-right">
+                <span className="block font-sans text-xl font-medium tabular-nums text-cream">{coffee.price}</span>
+                <span className="mt-1 block text-sm text-sand">{coffee.weight}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
