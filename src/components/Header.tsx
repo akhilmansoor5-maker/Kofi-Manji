@@ -18,7 +18,8 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const onDark = DARK_HEROES.has(pathname) && !scrolled && !open;
+  const onDark =
+    (DARK_HEROES.has(pathname) || pathname.startsWith("/our-coffee/")) && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

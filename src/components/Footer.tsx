@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { contact, nav } from "@/lib/content";
 import { Logo } from "./Logo";
+
 export function Footer() {
   const hasDetails = Boolean(contact.email || contact.phone || contact.whatsapp);
 
   return (
     <footer className="bg-forest-deep pb-20 text-cream">
-      <div className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="border-b border-cream/15 pb-14">
+          <p className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)]">Every bean has an origin.</p>
+        </div>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo tone="light" className="h-16" />
             <p className="mt-8 max-w-xs text-lg leading-snug text-sand">
-              Every bean has an origin. Every origin has a story.
+              Every origin has a story. Origin Theory starts in Kudubgram.
             </p>
           </div>
 
@@ -40,7 +45,10 @@ export function Footer() {
               ) : null}
               {contact.phone ? (
                 <li>
-                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="link-underline inline-flex min-h-10 items-center">
+                  <a
+                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                    className="link-underline inline-flex min-h-10 items-center"
+                  >
                     {contact.phone}
                   </a>
                 </li>

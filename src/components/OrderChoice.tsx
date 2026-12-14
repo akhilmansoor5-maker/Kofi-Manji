@@ -33,7 +33,7 @@ export function OrderChoice() {
 
   return (
     <div>
-      <div className="grid gap-3 md:grid-cols-3" role="radiogroup" aria-label="What you want">
+      <div className="divide-y divide-cream/15 border-y border-cream/15" role="radiogroup" aria-label="What you want">
         {choices.map((item) => {
           const selected = item.id === picked;
           return (
@@ -44,27 +44,32 @@ export function OrderChoice() {
               aria-checked={selected}
               onClick={() => setPicked(item.id)}
               className={cn(
-                "min-h-28 border px-5 py-5 text-left transition-colors",
-                selected ? "border-forest bg-forest text-cream" : "border-ink/15 bg-cream text-ink hover:border-clay",
+                "grid w-full min-h-[5.5rem] gap-2 py-6 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-8",
+                selected ? "text-cream" : "text-sand hover:text-cream",
               )}
             >
-              <span className="display block text-2xl">{item.title}</span>
-              <span className={cn("mt-2 block text-sm leading-relaxed", selected ? "text-sand" : "text-muted")}>
+              <span className="display text-[clamp(1.7rem,3vw,2.4rem)]">{item.title}</span>
+              <span className={cn("text-sm leading-relaxed sm:text-right", selected ? "text-sand" : "text-sand/70")}>
                 {item.detail}
               </span>
             </button>
           );
         })}
       </div>
-      <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         {choice.product ? (
-          <WhatsAppButton product={choice.product}>Order on WhatsApp</WhatsAppButton>
+          <WhatsAppButton product={choice.product} tone="light">
+            Order on WhatsApp
+          </WhatsAppButton>
         ) : (
-          <Link href="/contact" className="label inline-flex min-h-12 w-full items-center justify-center bg-forest px-7 text-cream sm:w-auto">
+          <Link
+            href="/contact"
+            className="label inline-flex min-h-12 w-full items-center justify-center bg-cream px-7 text-forest sm:w-auto"
+          >
             Write to us
           </Link>
         )}
-        <Link href="/our-coffee" className="label link-underline inline-flex min-h-11 items-center">
+        <Link href="/our-coffee" className="label link-underline inline-flex min-h-11 items-center text-sand">
           See both coffees
         </Link>
       </div>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BeanField } from "@/components/BeanField";
+import { InView } from "@/components/InView";
+import { PhotoBreak } from "@/components/PhotoBreak";
 import { PhotoHero } from "@/components/PhotoHero";
+import { WhatsAppButton } from "@/components/Type";
 import { coffees, origin, pageMeta, roaster } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta(
@@ -50,100 +52,114 @@ export default function OurCoffeePage() {
       />
 
       <section className="bg-cream" aria-labelledby="shelf-heading">
-        <div className="mx-auto max-w-[1600px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-28">
-          <p className="label text-clay">The shelf</p>
+        <InView className="mx-auto max-w-[1600px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-28">
+          <p className="fade-up label text-clay">The shelf</p>
           <div className="mt-5 grid items-end gap-6 border-b border-ink/15 pb-10 lg:grid-cols-12 lg:pb-12">
-            <h2 id="shelf-heading" className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] text-forest lg:col-span-7">
+            <h2
+              id="shelf-heading"
+              className="fade-up display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest lg:col-span-7"
+            >
               Two ways to take the lot home.
             </h2>
-            <p className="max-w-sm text-[1.05rem] leading-relaxed text-muted lg:col-span-4 lg:col-start-9">
+            <p
+              className="fade-up max-w-sm text-[1.05rem] leading-relaxed text-muted lg:col-span-4 lg:col-start-9"
+              style={{ ["--d" as string]: "100ms" }}
+            >
               One harvest from {origin.village}. The sack if you roast it. The bag if you want the cup.
             </p>
           </div>
-        </div>
+        </InView>
 
-        <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-2 lg:gap-10 lg:px-12 lg:pb-24 lg:pt-14">
-          {coffees.map((coffee) => (
-            <Link
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:gap-14 lg:px-12 lg:pb-28 lg:pt-16">
+          {coffees.map((coffee, index) => (
+            <InView
               key={coffee.slug}
-              href={`/our-coffee/${coffee.slug}`}
-              className="group bg-paper transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              as="article"
+              className={`grid items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
+                index % 2 === 1 ? "lg:[&>a]:order-2" : ""
+              }`}
             >
-              <div className="relative aspect-[5/4] overflow-hidden bg-sand">
-                <Image
-                  src={coffee.image}
-                  alt={coffee.alt}
-                  fill
-                  sizes="(min-width: 768px) 46vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-                <p className="absolute bottom-4 left-4 bg-cream px-3 py-2 font-sans text-lg font-medium tabular-nums text-forest">
+              <Link
+                href={`/our-coffee/${coffee.slug}`}
+                className="group relative block aspect-[5/4] overflow-hidden bg-sand lg:col-span-7"
+              >
+                <div className="img-mask absolute inset-0">
+                  <Image
+                    src={coffee.image}
+                    alt={coffee.alt}
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </Link>
+              <div className="lg:col-span-5">
+                <p className="fade-up label text-clay">{coffee.kind}</p>
+                <h3 className="fade-up display mt-3 text-[clamp(2.4rem,4vw,3.4rem)] text-forest">{coffee.name}</h3>
+                <p className="fade-up mt-5 font-sans text-3xl font-medium tabular-nums text-forest">
                   {coffee.price}
-                  <span className="ml-2 text-sm font-normal text-muted">{coffee.priceNote}</span>
+                  <span className="ml-2 text-base font-normal text-muted">{coffee.priceNote}</span>
                 </p>
+                <p className="fade-up mt-2 text-muted">{coffee.weight}</p>
+                <p className="fade-up mt-6 border-l-2 border-clay pl-4 leading-relaxed">{coffee.cup}</p>
+                <div className="fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row">
+                  <WhatsAppButton product={`${coffee.name}, ${coffee.weight}`}>Order on WhatsApp</WhatsAppButton>
+                  <Link href={`/our-coffee/${coffee.slug}`} className="label inline-flex min-h-12 items-center">
+                    The details →
+                  </Link>
+                </div>
               </div>
-              <div className="px-5 py-7 sm:px-7 sm:py-8">
-                <p className="label text-clay">{coffee.kind}</p>
-                <h3 className="display mt-3 text-[clamp(2rem,4vw,2.8rem)] text-forest">{coffee.name}</h3>
-                <p className="mt-2 text-muted">{coffee.weight}</p>
-                <p className="mt-4 max-w-md leading-relaxed text-muted">{coffee.cup}</p>
-                <span className="label mt-6 inline-flex min-h-11 items-center gap-2 text-forest">
-                  Open this coffee
-                  <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1 motion-reduce:transition-none">
-                    →
-                  </span>
-                </span>
-              </div>
-            </Link>
+            </InView>
           ))}
         </div>
       </section>
 
-      <section id="prepared" className="relative overflow-hidden bg-paper">
-        <BeanField />
-        <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
-          <h2 className="display max-w-[16ch] text-[clamp(2rem,8vw,3.8rem)] text-forest">
+      <PhotoBreak
+        src="/images/hero/drying.jpg"
+        alt="Parchment coffee drying in a rural yard."
+        caption="After the cherry is picked, the work happens here."
+      />
+
+      <section id="prepared" className="bg-ink text-cream">
+        <InView className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+          <h2 className="fade-up display max-w-[14ch] text-[clamp(2.4rem,5vw,4.2rem)]">
             After the cherry is picked.
           </h2>
-          <ol className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2 md:gap-8 lg:gap-10">
-            {steps.map((step, index) => (
-              <li
-                key={step.title}
-                className="group bg-cream transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                </div>
-                <div className="px-5 py-7 sm:px-8 sm:py-8">
-                  <p className="label text-clay">0{index + 1}</p>
-                  <h3 className="display mt-3 text-[clamp(1.7rem,5vw,1.875rem)] text-forest">{step.title}</h3>
-                  <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-ink sm:text-[1.05rem]">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        </InView>
+        <ol className="mx-auto max-w-[1600px]">
+          {steps.map((step, index) => (
+            <InView
+              key={step.title}
+              as="li"
+              className="grid border-t border-cream/10 lg:grid-cols-12"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-forest-deep lg:col-span-6 lg:aspect-auto lg:min-h-[22rem]">
+                <Image src={step.image} alt={step.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="flex flex-col justify-center px-5 py-10 sm:px-8 lg:col-span-5 lg:col-start-8 lg:px-0 lg:py-16">
+                <p className="fade-up label text-sand">0{index + 1}</p>
+                <h3 className="fade-up display mt-4 text-[clamp(2rem,3.5vw,2.8rem)]">{step.title}</h3>
+                <p className="fade-up mt-5 max-w-md text-[1.05rem] leading-relaxed text-sand">{step.text}</p>
+              </div>
+            </InView>
+          ))}
+        </ol>
       </section>
 
-      <section className="relative overflow-hidden bg-forest-deep text-cream">
-        <BeanField tone="light" />
-        <div className="relative mx-auto grid max-w-[1600px] gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-24">
-          <h2 className="display text-[clamp(2rem,4vw,3.4rem)] lg:col-span-5">Roasted with a partner.</h2>
-          <div className="max-w-xl space-y-6 text-[1.08rem] leading-relaxed text-sand lg:col-span-6 lg:col-start-7">
-            <p>
-              Kofi Manji does not run a roastery. The 250 g bag is roasted medium at {roaster.name},{" "}
-              {roaster.place}, and sold whole bean. A lighter or darker roast can be asked for on
-              WhatsApp.
-            </p>
-          </div>
+      <InView as="section" className="bg-paper">
+        <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-28">
+          <h2 className="fade-up display text-[clamp(2.2rem,4vw,3.6rem)] text-forest lg:col-span-5">
+            Roasted with a partner.
+          </h2>
+          <p
+            className="fade-up max-w-xl text-[1.08rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7"
+            style={{ ["--d" as string]: "100ms" }}
+          >
+            Kofi Manji does not run a roastery. The 250 g bag is roasted medium at {roaster.name},{" "}
+            {roaster.place}, and sold whole bean. A lighter or darker roast can be asked for on WhatsApp.
+          </p>
         </div>
-      </section>
+      </InView>
     </main>
   );
 }

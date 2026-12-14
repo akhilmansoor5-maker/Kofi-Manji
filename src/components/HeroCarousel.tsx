@@ -52,7 +52,7 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative flex min-h-[100svh] items-end bg-ink text-cream"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-cream"
       aria-roledescription="carousel"
       aria-label="Kofi Manji"
     >
@@ -71,11 +71,14 @@ export function HeroCarousel() {
             fill
             preload={slideIndex === 0}
             sizes="100vw"
-            className="object-cover"
+            className={cn(
+              "object-cover transition-transform duration-[6500ms] ease-out motion-reduce:transition-none",
+              slideIndex === index && !reduced ? "scale-105" : "scale-100",
+            )}
           />
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(28,20,16,0.78)_0%,rgba(28,20,16,0.22)_24%,rgba(28,20,16,0.05)_48%,rgba(28,20,16,0.84)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(28,20,16,0.72)_0%,rgba(28,20,16,0.12)_36%,rgba(28,20,16,0.08)_52%,rgba(28,20,16,0.9)_100%)]" />
 
       <button
         type="button"
@@ -84,61 +87,68 @@ export function HeroCarousel() {
         aria-label="Next photograph"
       />
 
-      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-24 sm:px-8 lg:px-12 lg:pb-8">
-        <p className="label text-sand">{origin.place}</p>
-        <h1 className="display mt-3 max-w-[12ch] text-[clamp(2.6rem,5.4vw,5.2rem)]">
-          Every bean has an origin.
-        </h1>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-sand">
-          Arabica from {origin.village}. Bought from {origin.producer}. For sale green, and roasted.
-        </p>
+      <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-[1600px] gap-8 px-5 pb-24 pt-28 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-12 lg:pb-10">
+        <div className="lg:col-span-7">
+          <p className="label text-sand">{origin.place}</p>
+          <h1 className="display-xl mt-4 max-w-[11ch] text-[clamp(3rem,8vw,6.6rem)]">
+            Every bean has an origin.
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-sand sm:text-lg">
+            Arabica from {origin.village}. Bought from {origin.producer}. For sale green, and roasted.
+          </p>
 
-        <div className="pointer-events-auto mt-5 flex items-center gap-4">
-          <div className="flex gap-2" role="tablist" aria-label="Photographs">
-            {slides.map((slide, slideIndex) => (
+          <div className="pointer-events-auto mt-6 flex items-center gap-4">
+            <div className="flex gap-2" role="tablist" aria-label="Photographs">
+              {slides.map((slide, slideIndex) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={slideIndex === index}
+                  aria-label={`Photograph ${slideIndex + 1} of ${slides.length}`}
+                  className={cn(
+                    "h-11 w-8",
+                    slideIndex === index ? "border-b-2 border-cream" : "border-b border-cream/35",
+                  )}
+                  onClick={() => go(slideIndex)}
+                />
+              ))}
+            </div>
+            {reduced ? null : (
               <button
-                key={slide.src}
                 type="button"
-                role="tab"
-                aria-selected={slideIndex === index}
-                aria-label={`Photograph ${slideIndex + 1} of ${slides.length}`}
-                className={cn(
-                  "h-11 w-8",
-                  slideIndex === index ? "border-b-2 border-cream" : "border-b border-cream/35",
-                )}
-                onClick={() => go(slideIndex)}
-              />
-            ))}
+                className="label ml-2 inline-flex h-11 items-center px-2 text-sand"
+                onClick={() => setPaused((value) => !value)}
+                aria-pressed={paused}
+              >
+                {paused ? "Play" : "Pause"}
+              </button>
+            )}
           </div>
-          {reduced ? null : (
-            <button
-              type="button"
-              className="label ml-2 inline-flex h-11 items-center px-2 text-sand"
-              onClick={() => setPaused((value) => !value)}
-              aria-pressed={paused}
-            >
-              {paused ? "Play" : "Pause"}
-            </button>
-          )}
         </div>
 
-        <div className="pointer-events-auto mt-5 grid border border-cream/30 bg-ink/55 backdrop-blur-md sm:grid-cols-2">
-          {coffees.map((coffee) => (
-            <Link
-              key={coffee.slug}
-              href={`/our-coffee/${coffee.slug}`}
-              className="flex min-h-20 items-center justify-between gap-4 border-cream/25 px-4 py-4 transition-colors hover:bg-cream/10 sm:px-6 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l"
-            >
-              <span>
-                <span className="label text-sand">{coffee.kind}</span>
-                <span className="mt-1 block font-sans text-lg text-cream">{coffee.name}</span>
-              </span>
-              <span className="text-right">
-                <span className="block font-sans text-xl font-medium tabular-nums text-cream">{coffee.price}</span>
-                <span className="mt-1 block text-sm text-sand">{coffee.weight}</span>
-              </span>
-            </Link>
-          ))}
+        <div className="pointer-events-auto lg:col-span-5">
+          <div className="border border-cream/25 bg-ink/45 backdrop-blur-md">
+            {coffees.map((coffee, coffeeIndex) => (
+              <Link
+                key={coffee.slug}
+                href={`/our-coffee/${coffee.slug}`}
+                className={cn(
+                  "flex min-h-[5.25rem] items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-cream/10 sm:px-6",
+                  coffeeIndex > 0 && "border-t border-cream/20",
+                )}
+              >
+                <span>
+                  <span className="label text-sand">{coffee.kind}</span>
+                  <span className="mt-1 block font-sans text-lg text-cream">{coffee.name}</span>
+                </span>
+                <span className="text-right">
+                  <span className="block font-sans text-xl font-medium tabular-nums text-cream">{coffee.price}</span>
+                  <span className="mt-1 block text-sm text-sand">{coffee.weight}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

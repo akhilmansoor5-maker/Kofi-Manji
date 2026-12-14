@@ -85,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <div className="grain" aria-hidden="true" />
         <Header />
         {children}
         <OrderBand />

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { BeanField } from "@/components/BeanField";
 import { origin } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -81,8 +80,7 @@ export function StoryReel() {
           </p>
         </div>
 
-        <div className="relative flex flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16">
-          <BeanField />
+        <div className="relative flex flex-col justify-between overflow-hidden bg-cream px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16">
           <div className="relative">
             <p className="label text-clay">
               {slide.kicker}

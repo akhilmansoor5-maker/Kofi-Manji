@@ -3,10 +3,18 @@
  * `/images/...` unprefixed. GitHub Pages serves this site from /Kofi-Manji,
  * so public files have to include that folder.
  */
-export default function imageLoader({ src }: { src: string; width: number; quality?: number }) {
+export default function imageLoader({
+  src,
+  width,
+}: {
+  src: string;
+  width: number;
+  quality?: number;
+}) {
   if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("//")) return src;
   const path = src.startsWith("/") ? src : `/${src}`;
   const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
-  if (!base || base === "/" || path.startsWith(`${base}/`)) return path;
-  return `${base}${path}`;
+  const withBase = !base || base === "/" || path.startsWith(`${base}/`) ? path : `${base}${path}`;
+  // Static export serves originals; width is part of Next's loader contract.
+  return `${withBase}?w=${width}`;
 }
