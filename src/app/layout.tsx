@@ -48,7 +48,6 @@ export const metadata: Metadata = {
     title: "Kofi Manji — Origin Theory, Arabica from Koraput",
     description: site.description,
   },
-  icons: { icon: "/images/logo-cream.png" },
 };
 
 const organization = {

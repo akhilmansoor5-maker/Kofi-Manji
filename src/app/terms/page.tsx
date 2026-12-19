@@ -28,7 +28,7 @@ export default function TermsPage() {
             bought from {origin.producer}, washed, fermented for {origin.fermentHours}, sun-dried
             for {origin.dryDays.toLowerCase()}, and stored at {origin.moisture} moisture. Green
             coffee is hulled to order and listed as a 30 kg sack. Roasted coffee is a 250 g
-            bag, roasted medium with a partner. Prices on the site are opening prices and can change.
+            bag, roasted by a partner roastery. Prices on the site are opening prices and can change.
             A message on WhatsApp starts the order. It is confirmed when Kofi Manji replies, not when
             the button is pressed.
           </p>

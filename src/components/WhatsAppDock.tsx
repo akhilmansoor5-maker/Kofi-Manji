@@ -1,14 +1,35 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { contact } from "@/lib/content";
+import { cn } from "@/lib/cn";
 
+/**
+ * Appears once the visitor has scrolled past most of the first screen, so it
+ * never sits on top of the hero, its price card or the header's own Order button.
+ */
 export function WhatsAppDock() {
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const text = "Hello Kofi Manji, I would like to order coffee.";
   const href = contact.whatsapp
     ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`
     : "/contact";
-  const className =
-    "label fixed right-4 z-40 inline-flex min-h-12 items-center gap-2 bg-forest px-4 text-cream shadow-lg transition-colors hover:bg-coffee bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:px-5";
+  const className = cn(
+    "label fixed right-4 z-40 inline-flex min-h-12 items-center gap-2 bg-forest px-4 text-cream shadow-lg transition-[background-color,opacity,transform] duration-300 hover:bg-coffee bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:px-5 motion-reduce:transition-none",
+    shown ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0",
+  );
 
   const inner = (
     <>
@@ -21,14 +42,14 @@ export function WhatsAppDock() {
 
   if (contact.whatsapp) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} style={{ viewTransitionName: "whatsapp-dock" }} tabIndex={shown ? undefined : -1} aria-hidden={shown ? undefined : true}>
         {inner}
       </a>
     );
   }
 
   return (
-    <a href={href} className={className}>
+    <a href={href} className={className} style={{ viewTransitionName: "whatsapp-dock" }} tabIndex={shown ? undefined : -1} aria-hidden={shown ? undefined : true}>
       {inner}
     </a>
   );

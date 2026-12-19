@@ -47,6 +47,7 @@ export function Header() {
   return (
     <>
       <header
+        style={{ viewTransitionName: "site-header" }}
         className={cn(
           "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,color] duration-500",
           scrolled && !open

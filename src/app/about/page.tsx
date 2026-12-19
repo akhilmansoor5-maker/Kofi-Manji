@@ -51,7 +51,7 @@ export default function AboutPage() {
               roastery.
             </p>
             <p>
-              The company does not run its own roastery. The roasted bag is a medium roast from a partner.
+              The company does not run its own roastery. The roasted bag comes from a partner roastery.
               The line on the collection is simple: {origin.line}
             </p>
           </div>

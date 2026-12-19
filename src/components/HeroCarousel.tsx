@@ -80,13 +80,6 @@ export function HeroCarousel() {
       ))}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(28,20,16,0.72)_0%,rgba(28,20,16,0.12)_36%,rgba(28,20,16,0.08)_52%,rgba(28,20,16,0.9)_100%)]" />
 
-      <button
-        type="button"
-        className="absolute inset-0 z-[1] cursor-pointer"
-        onClick={() => go(index + 1)}
-        aria-label="Next photograph"
-      />
-
       <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-[1600px] gap-8 px-5 pb-24 pt-28 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-12 lg:pb-10">
         <div className="lg:col-span-7">
           <p className="label text-sand">{origin.place}</p>

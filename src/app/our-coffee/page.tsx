@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { InView } from "@/components/InView";
@@ -48,7 +49,7 @@ export default function OurCoffeePage() {
         alt="Jute sacks of parchment coffee beside drying sheets in a hill yard."
         eyebrow={origin.collection}
         title="Green, and roasted."
-        lede={`One lot from ${origin.village}. Green in a 30 kg sack, or roasted at ${roaster.name} and bagged at 250 g.`}
+        lede={`One lot from ${origin.village}. Green in a 30 kg sack, or roasted with a partner and bagged at 250 g.`}
       />
 
       <section className="bg-cream" aria-labelledby="shelf-heading">
@@ -83,15 +84,17 @@ export default function OurCoffeePage() {
                 href={`/our-coffee/${coffee.slug}`}
                 className="group relative block aspect-[5/4] overflow-hidden bg-sand lg:col-span-7"
               >
-                <div className="img-mask absolute inset-0">
-                  <Image
-                    src={coffee.image}
-                    alt={coffee.alt}
-                    fill
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+                <ViewTransition name={`coffee-${coffee.slug}`} share="morph" default="none">
+                  <div className="img-mask absolute inset-0">
+                    <Image
+                      src={coffee.image}
+                      alt={coffee.alt}
+                      fill
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </ViewTransition>
               </Link>
               <div className="lg:col-span-5">
                 <p className="fade-up label text-clay">{coffee.kind}</p>
@@ -101,7 +104,7 @@ export default function OurCoffeePage() {
                   <span className="ml-2 text-base font-normal text-muted">{coffee.priceNote}</span>
                 </p>
                 <p className="fade-up mt-2 text-muted">{coffee.weight}</p>
-                <p className="fade-up mt-6 border-l-2 border-clay pl-4 leading-relaxed">{coffee.cup}</p>
+                {coffee.cup ? <p className="fade-up mt-6 border-l-2 border-clay pl-4 leading-relaxed">{coffee.cup}</p> : null}
                 <div className="fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row">
                   <WhatsAppButton product={`${coffee.name}, ${coffee.weight}`}>Order on WhatsApp</WhatsAppButton>
                   <Link href={`/our-coffee/${coffee.slug}`} className="label inline-flex min-h-12 items-center">
@@ -155,8 +158,9 @@ export default function OurCoffeePage() {
             className="fade-up max-w-xl text-[1.08rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7"
             style={{ ["--d" as string]: "100ms" }}
           >
-            Kofi Manji does not run a roastery. The 250 g bag is roasted medium at {roaster.name},{" "}
-            {roaster.place}, and sold whole bean. A lighter or darker roast can be asked for on WhatsApp.
+            Kofi Manji does not run a roastery. The 250 g bag is roasted
+            {roaster ? ` at ${roaster.name}, ${roaster.place},` : " by a partner roastery"} and sold whole bean.
+            Light, medium and dark profiles are in development. Ask on WhatsApp which is available.
           </p>
         </div>
       </InView>

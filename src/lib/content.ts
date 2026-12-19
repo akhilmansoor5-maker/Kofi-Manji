@@ -16,23 +16,20 @@ export const site = {
  * automatically. Anything left null is hidden rather than shown as a gap.
  * See NOTES.md for the full list of outstanding details.
  */
-/**
- * Stand-in contact details. Replace with the real inbox and WhatsApp
- * number when they arrive. The site treats whatever is here as live.
- */
 export const contact = {
-  email: "hello@kofimanji.com" as string | null,
-  phone: "+91 98765 43210" as string | null,
-  whatsapp: "+91 98765 43210" as string | null,
+  email: null as string | null,
+  phone: null as string | null,
+  /** International format, e.g. "+91 ...". While null, every Order button opens the contact page. */
+  whatsapp: null as string | null,
   city: "Koraput, Odisha",
   social: [] as Array<{ label: string; href: string }>,
 };
 
-/** Stand-in partner. Kofi Manji does not run a roastery. */
-export const roaster = {
-  name: "Ember House",
-  place: "Bhubaneswar",
-} as const;
+/**
+ * The partner roastery. Kofi Manji does not run one. Leave null until the
+ * partner is confirmed and agrees to be named; the site then says "a partner roastery".
+ */
+export const roaster = null as { name: string; place: string } | null;
 
 export const nav = [
   { href: "/about", label: "About us" },
@@ -74,8 +71,8 @@ export type Coffee = {
   price: string;
   priceNote: string;
   weight: string;
-  /** Provisional cup note, written so the shelf is not empty. Replace after a real cupping. */
-  cup: string;
+  /** Cup note from a real cupping. Null hides it everywhere. */
+  cup: string | null;
   facts: Array<[string, string]>;
 };
 
@@ -90,11 +87,11 @@ export const coffees: Coffee[] = [
     alt: "A close view of unroasted green Arabica beans, pale olive and slightly mottled.",
     summary: "A 30 kg sack, hulled when the order is placed.",
     detail:
-      "The lot stays in parchment until you ask for it. A larger sack is hulled by machine. A smaller one is hulled by hand, so the obvious defects can come out. A sample roast of this lot cups as jackfruit skin, jaggery, cocoa husk and a dry lime finish.",
+      "The lot stays in parchment until you ask for it. A larger sack is hulled by machine. A smaller one is hulled by hand, so the obvious defects can come out.",
     price: "₹820",
     priceNote: "per kg",
     weight: "30 kg sack",
-    cup: "Sample roast: jackfruit skin, jaggery, cocoa husk, dry lime.",
+    cup: null,
     facts: [
       ["Variety", "Arabica"],
       ["Origin", origin.place],
@@ -113,21 +110,20 @@ export const coffees: Coffee[] = [
     width: 1152,
     height: 864,
     alt: "A close view of dark roasted Arabica beans.",
-    summary: "The same Koraput lot, roasted medium and bagged at 250 g.",
+    summary: "The same Koraput lot, roasted with a partner and bagged at 250 g.",
     detail:
-      "Roasted at Ember House in Bhubaneswar. Kofi Manji does not run a roastery. The bag on sale is a medium roast, whole bean. It cups as jackfruit skin, palm jaggery, cocoa husk, and a dry lime that stays after the swallow. A lighter or darker roast can be asked for.",
+      "Roasted with a partner roastery. Kofi Manji does not run one. The bag is whole bean. Light, medium and dark profiles are being developed; ask on WhatsApp which is available.",
     price: "₹540",
     priceNote: "per 250 g bag",
     weight: "250 g, whole bean",
-    cup: "Jackfruit skin, jaggery, cocoa husk, dry lime.",
+    cup: null,
     facts: [
       ["Variety", "Arabica"],
       ["Origin", origin.place],
-      ["Roast", "Medium, whole bean"],
-      ["Roaster", `${roaster.name}, ${roaster.place}`],
+      ["Roast", "Whole bean. Profiles in development"],
+      ["Roasting", "Partner roastery"],
       ["Pack", "250 g"],
       ["Price", "₹540"],
-      ["Cup", "Jackfruit skin, jaggery, cocoa husk, dry lime"],
     ],
   },
 ];

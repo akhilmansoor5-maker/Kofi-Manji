@@ -6,55 +6,38 @@ the old packaging and has been taken off the site, because the new document desc
 different product: one lot from Kudubgram, sold green or roasted, with roasting done by a
 partner.
 
-## 1. Contact details — blocking
+## 1. Contact details and stand-ins — blocking
 
-Everything on the site today comes from the files you supplied: the digital identity HTML,
-the Canva brand board PDF, and the seven packaging photographs. Nothing about the company,
-the coffee or its origins has been invented to fill a gap.
+The earlier stand-ins have been switched off. The site no longer shows the made-up phone
+number, email, roaster (Ember House), cup notes or "medium roast". Until the real details
+arrive, every Order and WhatsApp button opens the contact page, and the enquiry form shows
+the visitor their composed message with a copy button.
 
-Origin facts still come only from that document. Prices, the partner roaster, the cup
-note, the email and the WhatsApp number are stand-ins, marked in `src/lib/content.ts`,
-so the shop can be shown. Replace them before taking real orders.
-
-## 1. Contact details — stand-ins are live
-
-The site is showing provisional contact details so the shop can be used. Replace them in
-`src/lib/content.ts` before treating orders as real:
+Fill these in `src/lib/content.ts` and the site picks them up everywhere:
 
 ```ts
 export const contact = {
-  email: "hello@kofimanji.com",
-  phone: "+91 98765 43210",
-  whatsapp: "+91 98765 43210",
-```
-
-Setting `email` makes the enquiry forms open the visitor’s mail app. Setting `whatsapp`
-makes every Order button open WhatsApp with a prefilled message.
-
-Also replace `roaster` in the same file. It is currently Ember House, Bhubaneswar.
-
-## 1b. How contact used to work
-
-Edit `contact` in `src/lib/content.ts`:
-
-```ts
-export const contact = {
-  email: null,     // e.g. "hello@kofimanji.com"  → forms switch to real sending
-  phone: null,     // e.g. "+91 ..."
-  whatsapp: null,  // international format, digits only are fine
-  city: "Odisha, India",
-  social: [],      // e.g. [{ label: "Instagram", href: "https://..." }]
+  email: null,     // e.g. "hello@yourdomain" — enquiry forms then open the visitor's mail app
+  phone: null,     // "+91 ..."
+  whatsapp: null,  // "+91 ..." — every Order button then opens WhatsApp with a prefilled message
+  ...
 };
+
+export const roaster = null;   // { name: "...", place: "..." } once the partner agrees to be named
 ```
 
-Each field appears on the contact page only when it is filled in, so partial information is
-fine. Setting `email` is what turns the enquiry forms from "copy this" into a working send.
+Each coffee in the same file also has `cup: null`. Add a cup note only after a real cupping.
 
-If you would rather enquiries went to a form service or your own backend instead of email,
-say so and the submit handler can post to it instead.
+Still stand-ins and still shown: the prices (₹820 per kg green, ₹540 per 250 g roasted)
+and the pack sizes (30 kg sack, 250 g bag). Change them in `coffees` when they are set.
 
-Also needed: a street or postal address, if you want one published. The site currently
-says Koraput, Odisha, which is as specific as the Origin Theory document gets.
+Also needed: a street or postal address, if you want one published.
+
+## 1b. Photographs
+
+Every photo in `public/images` is served as WebP (`name.webp` and `name-w640.webp`),
+made from the JPEG. When you add or replace a photo, make both files; the commands are at the
+top of `src/lib/image-loader.ts`.
 
 ## 2. The coffee
 

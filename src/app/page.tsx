@@ -1,21 +1,13 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { InView } from "@/components/InView";
-import { LotFigures } from "@/components/LotFigures";
+import { FollowTheLot } from "@/components/FollowTheLot";
 import { OrderChoice } from "@/components/OrderChoice";
 import { PhotoBreak } from "@/components/PhotoBreak";
 import { WhatsAppButton } from "@/components/Type";
 import { coffees, origin, roaster } from "@/lib/content";
-
-const path = [
-  { src: "/images/hero/cherry.jpg", alt: "A hand holding one ripe coffee cherry.", label: "Cherry", note: "Hand-picked at Kudubgram." },
-  { src: "/images/products/wash.jpg", alt: "Wet hands holding coffee cherries over a tank.", label: "Pulp", note: "Then into the tank." },
-  { src: "/images/products/sieve.jpg", alt: "Hands holding a sieve of ripe cherries.", label: "42 hours", note: "Ferment, after the pulp." },
-  { src: "/images/products/drying.jpg", alt: "Parchment coffee drying on sheets in a yard.", label: "12 days", note: "On the yard, in the sun." },
-  { src: "/images/products/moisture.jpg", alt: "A moisture meter over drying parchment.", label: "11.5%", note: "Then into parchment." },
-  { src: "/images/products/green.jpg", alt: "Unroasted green Arabica beans.", label: "The sack", note: "Hulled when you order." },
-];
 
 export default function HomePage() {
   const [green, roasted] = coffees;
@@ -39,38 +31,7 @@ export default function HomePage() {
         </div>
       </InView>
 
-      <LotFigures />
-
-      <section aria-label="From cherry to sack" className="bg-ink text-cream">
-        <InView className="flex flex-col gap-6 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-12 lg:py-12">
-          <h2 className="fade-up display max-w-[14ch] text-[clamp(2.2rem,4.5vw,3.6rem)]">
-            From the branch to the sack.
-          </h2>
-          <p className="fade-up max-w-xs text-sm leading-relaxed text-sand" style={{ ["--d" as string]: "100ms" }}>
-            {origin.elevation}. Shade of silver oak, jackfruit, mango and fig.
-          </p>
-        </InView>
-        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-12 sm:gap-4 sm:px-8 lg:px-12">
-          {path.map((step) => (
-            <figure
-              key={step.label}
-              className="group relative h-80 w-[78vw] shrink-0 snap-start overflow-hidden sm:h-[26rem] sm:w-80"
-            >
-              <Image
-                src={step.src}
-                alt={step.alt}
-                fill
-                sizes="320px"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent p-5">
-                <span className="display block text-3xl sm:text-4xl">{step.label}</span>
-                <span className="mt-1 block text-sm text-sand">{step.note}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <FollowTheLot />
 
       <PhotoBreak
         tall
@@ -100,15 +61,17 @@ export default function HomePage() {
                 index % 2 === 1 ? "lg:order-2" : ""
               }`}
             >
-              <div className="img-mask absolute inset-0">
-                <Image
-                  src={coffee.image}
-                  alt={coffee.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <ViewTransition name={`coffee-${coffee.slug}`} share="morph" default="none">
+                <div className="img-mask absolute inset-0">
+                  <Image
+                    src={coffee.image}
+                    alt={coffee.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </ViewTransition>
             </Link>
             <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16 lg:py-20">
               <p className="fade-up label text-clay">{coffee.kind}</p>
@@ -118,11 +81,13 @@ export default function HomePage() {
                 <span className="ml-2 align-middle font-sans text-base font-normal text-muted">{coffee.priceNote}</span>
               </p>
               <p className="fade-up mt-2 text-muted">{coffee.weight}</p>
-              <p className="fade-up mt-7 max-w-md border-l-2 border-clay pl-4 text-[1.08rem] leading-relaxed">
-                {coffee.cup}
-              </p>
+              {coffee.cup ? (
+                <p className="fade-up mt-7 max-w-md border-l-2 border-clay pl-4 text-[1.08rem] leading-relaxed">
+                  {coffee.cup}
+                </p>
+              ) : null}
               <p className="fade-up mt-5 max-w-md text-[1.02rem] leading-relaxed text-muted">{coffee.summary}</p>
-              {coffee.slug === "roasted-arabica" ? (
+              {coffee.slug === "roasted-arabica" && roaster ? (
                 <p className="fade-up mt-4 text-sm text-muted">
                   Roasted at {roaster.name}, {roaster.place}.
                 </p>
