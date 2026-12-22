@@ -10,13 +10,13 @@ const choices = [
   {
     id: "green",
     title: "Green, for a roastery",
-    detail: `${coffees[0].weight}. ${coffees[0].price} ${coffees[0].priceNote}.`,
+    detail: `${coffees[0].weight}.`,
     product: `${coffees[0].name}, ${coffees[0].weight}`,
   },
   {
     id: "roasted",
     title: "Roasted, for the cup",
-    detail: `${coffees[1].weight}. ${coffees[1].price} ${coffees[1].priceNote}.`,
+    detail: `${coffees[1].weight}.`,
     product: `${coffees[1].name}, ${coffees[1].weight}`,
   },
   {

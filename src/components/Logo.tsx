@@ -4,16 +4,16 @@ import { cn } from "@/lib/cn";
 export function Logo({
   className,
   eager = false,
-  tone = "ink",
+  tone = "clay",
 }: {
   className?: string;
   eager?: boolean;
-  /** "light" is the sand wordmark, for photographs and the dark bar. */
-  tone?: "ink" | "light";
+  /** "white" is the reversed logo, for solid colour. */
+  tone?: "clay" | "white";
 }) {
   return (
     <Image
-      src={tone === "light" ? "/images/logo-clay.png" : "/images/logo-cream.png"}
+      src={tone === "white" ? "/images/logo-white.png" : "/images/logo-cream.png"}
       alt="Kofi Manji"
       width={898}
       height={588}

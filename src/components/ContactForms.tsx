@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { EnquiryForm } from "./EnquiryForm";
 import { cn } from "@/lib/cn";
@@ -10,22 +10,17 @@ type Tab = "general" | "business";
 export function ContactForms() {
   const params = useSearchParams();
   const intent = params.get("intent");
-  const [tab, setTab] = useState<Tab>(
-    intent === "wholesale" || intent === "product" ? "business" : "general",
-  );
-
-  useEffect(() => {
-    if (intent === "wholesale" || intent === "product") setTab("business");
-  }, [intent]);
+  const [picked, setTab] = useState<Tab | null>(null);
+  const tab: Tab = picked ?? (intent === "wholesale" ? "business" : "general");
 
   const tabs: Array<{ id: Tab; label: string }> = [
-    { id: "general", label: "General" },
-    { id: "business", label: "Business" },
+    { id: "general", label: "For me" },
+    { id: "business", label: "For a business" },
   ];
 
   return (
     <div>
-      <div role="tablist" aria-label="Enquiry type" className="mb-12 flex gap-8 border-b border-forest/20">
+      <div role="tablist" aria-label="Enquiry type" className="mb-10 flex flex-wrap gap-2">
         {tabs.map((item) => (
           <button
             key={item.id}
@@ -36,8 +31,8 @@ export function ContactForms() {
             aria-controls={`panel-${item.id}`}
             onClick={() => setTab(item.id)}
             className={cn(
-              "label -mb-px min-h-12 border-b-2 px-1 transition-colors",
-              tab === item.id ? "border-clay text-forest" : "border-transparent text-muted hover:text-forest",
+              "btn min-h-11 px-5",
+              tab === item.id ? "btn-dark" : "btn-line",
             )}
           >
             {item.label}
@@ -48,19 +43,19 @@ export function ContactForms() {
       <div role="tabpanel" id="panel-general" aria-labelledby="tab-general" hidden={tab !== "general"}>
         <EnquiryForm
           id="general"
-          defaultIntent="general"
+          defaultIntent={intent === "product" ? "product" : "general"}
           heading="Write to us"
-          intro="A question about the lot, the process, or anything the site has not answered."
+          intro="Tell us which coffee you want and how much, or ask us anything."
         />
       </div>
 
       <div role="tabpanel" id="panel-business" aria-labelledby="tab-business" hidden={tab !== "business"}>
         <EnquiryForm
           id="business"
-          defaultIntent={intent === "product" ? "product" : "wholesale"}
+          defaultIntent="wholesale"
           requireOrganisation
           heading="Business enquiry"
-          intro="Cafés, restaurants, hotels, retailers and distributors. Tell us what you need and how much of it."
+          intro="Tell us what you need and how much of it."
         />
       </div>
     </div>

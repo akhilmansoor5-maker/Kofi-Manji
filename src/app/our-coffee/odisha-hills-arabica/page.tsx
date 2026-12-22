@@ -8,5 +8,5 @@ export default function OldCoffeeRedirect() {
   useEffect(() => {
     router.replace("/our-coffee/roasted-arabica");
   }, [router]);
-  return <main id="main" className="px-5 pt-36 text-muted">Opening the roasted coffee…</main>;
+  return <main id="main" className="wrap py-20">Opening the roasted coffee…</main>;
 }

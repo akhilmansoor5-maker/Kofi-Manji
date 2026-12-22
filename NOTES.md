@@ -28,8 +28,8 @@ export const roaster = null;   // { name: "...", place: "..." } once the partner
 
 Each coffee in the same file also has `cup: null`. Add a cup note only after a real cupping.
 
-Still stand-ins and still shown: the prices (₹820 per kg green, ₹540 per 250 g roasted)
-and the pack sizes (30 kg sack, 250 g bag). Change them in `coffees` when they are set.
+The site shows no prices, at the client's request. Still stand-ins and still shown: the pack
+sizes (30 kg sack, 250 g bag). Change them in `coffees` when they are set.
 
 Also needed: a street or postal address, if you want one published.
 
@@ -51,8 +51,8 @@ On the site now, from the Origin Theory document:
 
 Provisional, and meant to be replaced in `src/lib/content.ts`:
 
-- Green Arabica: 30 kg sack, ₹820 per kg.
-- Roasted Arabica: 250 g whole bean, ₹540, medium roast at Ember House, Bhubaneswar.
+- Green Arabica: 30 kg sack.
+- Roasted Arabica: 250 g whole bean, medium roast at Ember House, Bhubaneswar.
 - Cup note: jackfruit skin, jaggery, cocoa husk, dry lime. This was written as a stand-in. It is not a lab cupping.
 - WhatsApp and email above.
 
@@ -68,29 +68,20 @@ site does not either. The older bags said “ethically sourced”, “small batc
 “supporting local communities”. Those lines are off the site until you say they still apply
 to Origin Theory.
 
-## 4. Photography
+## 4. Photography and design
 
-Every image on the site is derived from your own material:
+The December 2026 redesign answers the client's feedback: the brown and cream palette did not
+land, and the site looked AI-made. It now uses only the photographs in `public/images/origin`,
+listed in `src/lib/photos.ts`. The colours in `globals.css` come from those photographs: the
+blue picking basket, the red and green drying court, the yellow blouse.
 
-- The packaging photographs you supplied.
-- Artwork lifted from the bags themselves — the ikat textile band, the botanical coffee
-  branch, the drawn portrait, the hill-and-house scene. These are used as the site's
-  decorative language, which is why the design looks like the packaging rather than like
-  a coffee template.
-- The wordmark and circular badge, background-removed from the identity files. The logo
-  itself has not been redrawn or altered.
-
-No stock photography is used anywhere.
-
-What would lift it further:
-
-- **Original photography** of the roastery, the roasting process, the people, and the
-  beans. The site currently leans on packaging shots because that is what exists.
-- **Lifestyle shots** — the coffee being brewed, served, on a café counter.
-- **A high-resolution logo** as SVG or a transparent PNG. The current files were recovered
-  from flattened JPEGs, which limits how large they can go.
-- **A wide landscape image** for page headers. The illustrations on the bags are portrait,
-  which constrains how they can be cropped.
+- `public/images/hero` and `public/images/products` hold AI-polished versions of the same
+  scenes. No page uses them. Do not bring them back.
+- The green and roasted bean close-ups are stand-ins until there is a photograph of the real pack.
+- Client photographs are in a private Drive folder and still have to be added.
+- Confirm who the people in the photographs are, and that they agreed to appear, before naming anyone.
+- The regional history and taste description come from "The Origin of Koraput Coffee" (PDF).
+- The brand book and its PDFs still show the earlier palette and fonts.
 
 ## 5. Before it goes live
 

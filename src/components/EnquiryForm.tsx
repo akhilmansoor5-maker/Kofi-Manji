@@ -121,23 +121,22 @@ export function EnquiryForm({
   if (sent) {
     return (
       <div role="status">
-        <p className="label text-clay">{contact.email ? "Sent" : "Ready to send"}</p>
-        <p className="display mt-5 text-5xl text-forest sm:text-6xl">
+        <p className="title-lg font-bold tracking-tight">
           Thank you{firstName ? `, ${firstName}` : ""}.
         </p>
-        <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-muted">
+        <p className="mt-5 max-w-lg">
           {contact.email
             ? "Your email is open and ready to send. We read everything that comes in."
             : "Our enquiry address is not published on the site yet. Copy your message below so it is ready to send the moment it is."}
         </p>
-        <pre className="mt-8 overflow-x-auto whitespace-pre-wrap border-l-2 border-clay bg-sand/35 p-6 font-sans text-[0.95rem] leading-relaxed text-ink">
+        <pre className="mt-8 overflow-x-auto whitespace-pre-wrap rounded-2xl border border-line bg-white p-6 font-sans">
           {composed}
         </pre>
         <div className="mt-6 flex flex-wrap items-center gap-6">
           <button
             type="button"
             onClick={copy}
-            className="label inline-flex min-h-12 items-center bg-forest px-7 text-cream transition-colors hover:bg-coffee"
+            className="btn btn-dark"
           >
             {copied ? "Copied" : "Copy message"}
           </button>
@@ -147,7 +146,7 @@ export function EnquiryForm({
               setSent(false);
               setCopied(false);
             }}
-            className="label link-underline inline-flex min-h-11 items-center text-forest"
+            className="link inline-flex min-h-11 items-center"
           >
             Write another
           </button>
@@ -158,10 +157,10 @@ export function EnquiryForm({
 
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="relative">
-      <h2 className="display text-5xl text-forest sm:text-6xl">{heading}</h2>
-      <p className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-muted">{intro}</p>
+      <h2 className="title-lg">{heading}</h2>
+      <p className="mt-4 max-w-lg">{intro}</p>
 
-      <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+      <div className="mt-9 grid gap-x-5 gap-y-6 sm:grid-cols-2">
         <Field
           id={`${id}-name`}
           label="Your name"
@@ -199,14 +198,14 @@ export function EnquiryForm({
         />
 
         <div className="sm:col-span-2">
-          <label htmlFor={`${id}-intent`} className="label text-muted">
+          <label htmlFor={`${id}-intent`} className="font-semibold">
             What is this about
           </label>
           <select
             id={`${id}-intent`}
             value={fields.intent}
             onChange={(event) => update("intent", event.target.value)}
-            className="field mt-3 cursor-pointer"
+            className="field mt-2 cursor-pointer"
           >
             {(Object.keys(intentLabels) as Intent[]).map((intent) => (
               <option key={intent} value={intent}>
@@ -217,7 +216,7 @@ export function EnquiryForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor={`${id}-message`} className="label text-muted">
+          <label htmlFor={`${id}-message`} className="font-semibold">
             Message
           </label>
           <textarea
@@ -227,10 +226,10 @@ export function EnquiryForm({
             onChange={(event) => update("message", event.target.value)}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={errors.message ? `${id}-message-error` : undefined}
-            className={cn("field mt-3 resize-y leading-relaxed", errors.message && "field-error")}
+            className={cn("field mt-2 resize-y", errors.message && "field-error")}
           />
           {errors.message ? (
-            <p id={`${id}-message-error`} className="mt-3 text-sm text-coffee">
+            <p id={`${id}-message-error`} className="mt-2 text-court">
               {errors.message}
             </p>
           ) : null}
@@ -250,7 +249,7 @@ export function EnquiryForm({
 
       <button
         type="submit"
-        className="label mt-12 inline-flex min-h-12 items-center bg-forest px-8 text-cream transition-colors hover:bg-coffee"
+        className="btn btn-dark mt-8"
       >
         Send enquiry
       </button>
@@ -279,9 +278,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="label flex items-baseline gap-3 text-muted">
+      <label htmlFor={id} className="flex items-baseline gap-2 font-semibold">
         <span>{label}</span>
-        {optional ? <span className="tracking-normal normal-case opacity-60">optional</span> : null}
+        {optional ? <span className="font-normal text-soft">optional</span> : null}
       </label>
       <input
         id={id}
@@ -291,10 +290,10 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn("field mt-3", error && "field-error")}
+        className={cn("field mt-2", error && "field-error")}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-3 text-sm text-coffee">
+        <p id={`${id}-error`} className="mt-2 text-court">
           {error}
         </p>
       ) : null}

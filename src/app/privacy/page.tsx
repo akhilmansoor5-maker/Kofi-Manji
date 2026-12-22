@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import { Display } from "@/components/Display";
-import { InView } from "@/components/InView";
-import { Eyebrow } from "@/components/Type";
 import { contact, pageMeta } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta(
@@ -13,12 +10,10 @@ export const metadata: Metadata = pageMeta(
 export default function PrivacyPage() {
   return (
     <main id="main">
-      <InView as="section" className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8 lg:pt-40">
-        <div className="fade-up">
-          <Eyebrow className="text-forest">Draft for review</Eyebrow>
-        </div>
-        <Display as="h1" lines={["Privacy"]} className="mt-7 text-[clamp(3rem,7vw,5.5rem)] text-forest" />
-        <div className="mt-12 space-y-6 text-[1.08rem] leading-relaxed text-ink">
+      <section className="wrap max-w-3xl pb-24 pt-12 sm:pt-16">
+        <h1 className="title-xl">Privacy</h1>
+        <p className="mt-6 font-semibold">Draft for review</p>
+        <div className="mt-8 space-y-6">
           <p>
             This page describes how the website behaves today. It will be replaced with the
             company&rsquo;s finished policy before launch.
@@ -39,7 +34,7 @@ export default function PrivacyPage() {
             questions will be published with the final policy.
           </p>
         </div>
-      </InView>
+      </section>
     </main>
   );
 }

@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { OrderBand } from "@/components/OrderBand";
 import { WhatsAppDock } from "@/components/WhatsAppDock";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const display = Fraunces({
-  subsets: ["latin"],
+const sans = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-display-family",
-});
-
-const text = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-text",
+  variable: "--font-family",
 });
 
 export const metadata: Metadata = {
@@ -69,25 +62,20 @@ const organization = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} h-full`}>
+    <html lang="en" className={`${sans.variable} h-full`}>
       <body className="min-h-full">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
         />
-        <noscript>
-          <style>{`.fade-up,.line-mask>span,.img-mask img{opacity:1!important;transform:none!important}.img-mask::after{display:none}`}</style>
-        </noscript>
         <a
           href="#main"
-          className="label sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-[70] focus:bg-forest focus:px-5 focus:py-4 focus:text-cream"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-[70] focus:rounded-lg focus:bg-roast focus:px-5 focus:py-4 focus:text-white"
         >
           Skip to content
         </a>
-        <div className="grain" aria-hidden="true" />
         <Header />
         {children}
-        <OrderBand />
         <Footer />
         <WhatsAppDock />
       </body>

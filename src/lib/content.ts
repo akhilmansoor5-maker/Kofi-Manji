@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "./photos";
 
 /**
  * Set NEXT_PUBLIC_SITE_URL once the live domain exists. It drives canonical
@@ -32,9 +33,9 @@ export const contact = {
 export const roaster = null as { name: string; place: string } | null;
 
 export const nav = [
-  { href: "/about", label: "About us" },
-  { href: "/our-story", label: "Our story" },
-  { href: "/our-coffee", label: "Our products" },
+  { href: "/our-coffee", label: "Coffee" },
+  { href: "/our-story", label: "Koraput" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -67,9 +68,6 @@ export type Coffee = {
   alt: string;
   summary: string;
   detail: string;
-  /** Opening price. Change in this file when the real price is set. */
-  price: string;
-  priceNote: string;
   weight: string;
   /** Cup note from a real cupping. Null hides it everywhere. */
   cup: string | null;
@@ -81,15 +79,13 @@ export const coffees: Coffee[] = [
     slug: "green-arabica",
     name: "Green Arabica",
     kind: "Green coffee",
-    image: "/images/products/green.jpg",
-    width: 1152,
-    height: 864,
-    alt: "A close view of unroasted green Arabica beans, pale olive and slightly mottled.",
-    summary: "A 30 kg sack, hulled when the order is placed.",
+    image: photos.green.src,
+    width: photos.green.width,
+    height: photos.green.height,
+    alt: photos.green.alt,
+    summary: "For people who roast. We hull it after you order, so it leaves us fresh out of its parchment.",
     detail:
-      "The lot stays in parchment until you ask for it. A larger sack is hulled by machine. A smaller one is hulled by hand, so the obvious defects can come out.",
-    price: "₹820",
-    priceNote: "per kg",
+      "We keep this coffee in its parchment until you order. Larger orders are hulled and graded by machine. Smaller ones are sorted by hand, so we can take out the defects.",
     weight: "30 kg sack",
     cup: null,
     facts: [
@@ -99,22 +95,19 @@ export const coffees: Coffee[] = [
       ["Process", "Washed. Fermented 42 hours, sun-dried about 12 days"],
       ["Moisture", "11.5% before storage"],
       ["Pack", "30 kg sack"],
-      ["Price", "₹820 per kg"],
     ],
   },
   {
     slug: "roasted-arabica",
     name: "Roasted Arabica",
     kind: "Roasted coffee",
-    image: "/images/products/roasted.jpg",
-    width: 1152,
-    height: 864,
-    alt: "A close view of dark roasted Arabica beans.",
-    summary: "The same Koraput lot, roasted with a partner and bagged at 250 g.",
+    image: photos.roasted.src,
+    width: photos.roasted.width,
+    height: photos.roasted.height,
+    alt: photos.roasted.alt,
+    summary: "The same coffee, roasted by a partner roastery and packed as whole beans.",
     detail:
-      "Roasted with a partner roastery. Kofi Manji does not run one. The bag is whole bean. Light, medium and dark profiles are being developed; ask on WhatsApp which is available.",
-    price: "₹540",
-    priceNote: "per 250 g bag",
+      "The same coffee from Kudubgram, roasted by a partner roastery and packed as whole beans. Light, medium and dark roasts are still being worked out, so ask us which one is ready.",
     weight: "250 g, whole bean",
     cup: null,
     facts: [
@@ -123,7 +116,6 @@ export const coffees: Coffee[] = [
       ["Roast", "Whole bean. Profiles in development"],
       ["Roasting", "Partner roastery"],
       ["Pack", "250 g"],
-      ["Price", "₹540"],
     ],
   },
 ];
@@ -141,3 +133,19 @@ export function pageMeta(title: string, description: string, path: string): Meta
     openGraph: { title, description, url },
   };
 }
+
+/** Regional history, from "The Origin of Koraput Coffee". */
+export const history = [
+  {
+    when: "1930s and 40s",
+    text: "Coffee is first planted in Koraput, in small experimental plantations during the Jeypore royal period.",
+  },
+  {
+    when: "1958",
+    text: "The Odisha Government plants coffee around the Machkund reservoir to hold the soil and protect the watershed.",
+  },
+  {
+    when: "Since then",
+    text: "Government support, private growers and local farming families carry it further. Coffee is now an important cash crop for tribal communities in the hills.",
+  },
+] as const;

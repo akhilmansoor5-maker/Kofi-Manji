@@ -226,7 +226,7 @@ function Choices() {
             <p className="label text-clay">{coffee.kind}</p>
             <p className="display mt-2 text-3xl text-forest">{coffee.name}</p>
             <p className="mt-3 font-sans text-xl font-medium tabular-nums text-forest">
-              {coffee.price} <span className="text-sm font-normal text-muted">{coffee.priceNote}</span>
+              {coffee.weight}
             </p>
           </div>
           <div className="flex flex-col items-start gap-2">

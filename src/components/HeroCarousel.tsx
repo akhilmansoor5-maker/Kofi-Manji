@@ -136,7 +136,6 @@ export function HeroCarousel() {
                   <span className="mt-1 block font-sans text-lg text-cream">{coffee.name}</span>
                 </span>
                 <span className="text-right">
-                  <span className="block font-sans text-xl font-medium tabular-nums text-cream">{coffee.price}</span>
                   <span className="mt-1 block text-sm text-sand">{coffee.weight}</span>
                 </span>
               </Link>

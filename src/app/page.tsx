@@ -1,118 +1,130 @@
-import { ViewTransition } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroCarousel } from "@/components/HeroCarousel";
-import { InView } from "@/components/InView";
-import { FollowTheLot } from "@/components/FollowTheLot";
-import { OrderChoice } from "@/components/OrderChoice";
-import { PhotoBreak } from "@/components/PhotoBreak";
-import { WhatsAppButton } from "@/components/Type";
-import { coffees, origin, roaster } from "@/lib/content";
+import { ProductCard } from "@/components/ProductCard";
+import { coffees, history, origin } from "@/lib/content";
+import { photos, type Photo } from "@/lib/photos";
 
+function Fill({ photo, sizes, preload, right }: { photo: Photo; sizes: string; preload?: boolean; right?: boolean }) {
+  return (
+    <div className="relative min-h-[19rem] bg-mist">
+      <Image src={photo.src} alt={photo.alt} fill preload={preload} sizes={sizes} className={`object-cover ${right ? "object-right" : ""}`} />
+    </div>
+  );
+}
+
+/** One chapter: a photograph on one side, a block of colour with the words on the other. */
+function Chapter({
+  photo,
+  title,
+  colour,
+  flip,
+  children,
+}: {
+  photo: Photo;
+  title: string;
+  colour: string;
+  flip?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`chapter on-colour grid grid-rows-[1fr_auto] lg:grid-cols-2 lg:grid-rows-1 ${colour}`}>
+      <Fill photo={photo} sizes="(min-width: 1024px) 50vw, 100vw" />
+      <div className={`flex flex-col justify-center px-5 py-9 sm:px-10 lg:p-16 ${flip ? "lg:-order-1" : ""}`}>
+        <h2 className="title-xl max-w-[11ch]">{title}</h2>
+        <div className="lede mt-5 max-w-lg lg:mt-8">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The home page is the story of the coffee, told in order. Each chapter fills
+ * the screen and the next one slides over it (see .chapter in globals.css).
+ */
 export default function HomePage() {
-  const [green, roasted] = coffees;
-
+  const [planted, reservoir] = history;
   return (
     <main id="main">
-      <HeroCarousel />
+      <div>
+        <section className="chapter grid grid-rows-[auto_1fr] bg-white lg:grid-cols-2 lg:grid-rows-1">
+          <div className="flex flex-col justify-center px-5 py-9 sm:px-10 lg:p-16">
+            <h1 className="title-xl max-w-[9ch]">Every origin has a story</h1>
+            <p className="lede mt-5 max-w-md lg:mt-8">
+              Ours is about a coffee from the hills of {origin.district}, in {origin.state}.
+            </p>
+            <Link href="#story" className="btn btn-dark mt-7 self-start">
+              Start the story
+            </Link>
+          </div>
+          <div className="grid grid-cols-2">
+            <Fill photo={photos.harvester} sizes="(min-width: 1024px) 25vw, 50vw" preload />
+            <Fill photo={photos.picking} sizes="(min-width: 1024px) 25vw, 50vw" preload right />
+          </div>
+        </section>
 
-      <InView as="section" className="bg-cream">
-        <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-28">
-          <p className="fade-up label text-clay lg:col-span-3">{origin.collection}</p>
-          <div className="lg:col-span-8 lg:col-start-5">
-            <h2 className="fade-up display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.8rem)] text-forest">
-              One village. One producer. One lot, sold two ways.
-            </h2>
-            <p className="fade-up mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted" style={{ ["--d" as string]: "120ms" }}>
-              Bought as cherry from {origin.producer} in {origin.village}. Prepared at Kofi Manji’s own
-              facility. Green for the roastery. Roasted for the cup.
+        <section id="story" className="chapter grid grid-rows-2 lg:grid-cols-2 lg:grid-rows-1">
+          <h2 className="sr-only">How coffee came to Koraput</h2>
+          <div className="flex flex-col justify-end bg-leaf px-5 py-8 text-white sm:px-10 lg:p-16">
+            <h3 className="title-year">1930s</h3>
+            <p className="lede mt-4 max-w-lg lg:mt-8">{planted.text}</p>
+          </div>
+          <div className="flex flex-col justify-end bg-sari px-5 py-8 sm:px-10 lg:p-16">
+            <h3 className="title-year">{reservoir.when}</h3>
+            <p className="lede mt-4 max-w-lg lg:mt-8">{reservoir.text}</p>
+          </div>
+        </section>
+
+        {/* Set in type until there is a photograph we know is of her. */}
+        <section className="chapter on-colour flex flex-col justify-between gap-10 bg-basket px-5 py-9 text-white sm:px-10 lg:p-16">
+          <p className="lede max-w-lg">
+            Today, in the village of {origin.village}, a tribal coffee producer grows Arabica at about 1,400 metres.
+            Her name is
+          </p>
+          <div>
+            <h2 className="title-year">{origin.producer}</h2>
+            <p className="lede mt-6 max-w-xl lg:mt-10">
+              Her trees stand in the shade of silver oak, jackfruit, mango and fig. We buy the fresh cherries straight
+              from her, so we can always tell you who grew your coffee.
             </p>
           </div>
-        </div>
-      </InView>
+        </section>
 
-      <FollowTheLot />
+        <Chapter photo={photos.basket} title="Picked by hand" colour="bg-court text-white">
+          <p>The ripe cherries come off the branch by hand and leave the trees in a basket.</p>
+        </Chapter>
 
-      <PhotoBreak
-        tall
-        src="/images/hero/shade.jpg"
-        alt="Coffee bushes under jackfruit and shade trees on a hillside."
-        caption={`${origin.place}. Shade-grown. Hand-picked.`}
-      />
-
-      <section className="bg-cream">
-        <InView className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-          <p className="fade-up label text-clay">For sale</p>
-          <h2 className="fade-up display mt-4 max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.8rem)] text-forest">
-            Two ways to buy the same lot.
-          </h2>
-        </InView>
-
-        {[green, roasted].map((coffee, index) => (
-          <InView
-            key={coffee.slug}
-            as="article"
-            className="grid items-stretch border-t border-ink/10 lg:grid-cols-2"
-          >
-            <Link
-              href={`/our-coffee/${coffee.slug}`}
-              aria-label={`${coffee.name}, ${coffee.price} ${coffee.priceNote}`}
-              className={`group relative block min-h-[58vw] overflow-hidden bg-sand lg:min-h-[40rem] ${
-                index % 2 === 1 ? "lg:order-2" : ""
-              }`}
-            >
-              <ViewTransition name={`coffee-${coffee.slug}`} share="morph" default="none">
-                <div className="img-mask absolute inset-0">
-                  <Image
-                    src={coffee.image}
-                    alt={coffee.alt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </ViewTransition>
-            </Link>
-            <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16 lg:py-20">
-              <p className="fade-up label text-clay">{coffee.kind}</p>
-              <h3 className="fade-up display mt-3 text-[clamp(2.6rem,4.5vw,4rem)] text-forest">{coffee.name}</h3>
-              <p className="fade-up mt-6 font-sans text-[clamp(2.1rem,3vw,2.8rem)] font-medium tabular-nums text-forest">
-                {coffee.price}
-                <span className="ml-2 align-middle font-sans text-base font-normal text-muted">{coffee.priceNote}</span>
-              </p>
-              <p className="fade-up mt-2 text-muted">{coffee.weight}</p>
-              {coffee.cup ? (
-                <p className="fade-up mt-7 max-w-md border-l-2 border-clay pl-4 text-[1.08rem] leading-relaxed">
-                  {coffee.cup}
-                </p>
-              ) : null}
-              <p className="fade-up mt-5 max-w-md text-[1.02rem] leading-relaxed text-muted">{coffee.summary}</p>
-              {coffee.slug === "roasted-arabica" && roaster ? (
-                <p className="fade-up mt-4 text-sm text-muted">
-                  Roasted at {roaster.name}, {roaster.place}.
-                </p>
-              ) : null}
-              <div className="fade-up mt-9 flex flex-col items-start gap-3 sm:flex-row">
-                <WhatsAppButton product={`${coffee.name}, ${coffee.weight}`}>Order on WhatsApp</WhatsAppButton>
-                <Link href={`/our-coffee/${coffee.slug}`} className="label inline-flex min-h-12 items-center">
-                  The details →
-                </Link>
-              </div>
-            </div>
-          </InView>
-        ))}
-      </section>
-
-      <section className="bg-forest-deep text-cream">
-        <InView className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <h2 className="fade-up display max-w-[12ch] text-[clamp(2.4rem,5vw,4rem)]">How do you want it?</h2>
-          <p className="fade-up mt-5 max-w-lg text-[1.05rem] leading-relaxed text-sand">
-            Pick green, roasted, or a question. WhatsApp opens with the message already written.
+        <Chapter photo={photos.fermenting} title="Then 42 hours of waiting" colour="bg-leaf text-white" flip>
+          <p>
+            At our own facility we take off the skin and pulp. The coffee ferments in tanks for 42 hours, and then we
+            wash it clean.
           </p>
-          <div className="fade-up mt-12">
-            <OrderChoice />
+        </Chapter>
+
+        <Chapter photo={photos.drying} title="Twelve days in the sun" colour="bg-sari text-roast">
+          <p>
+            It dries on the yard for about 12 days, down to 11.5% moisture. Then it rests, still in its papery
+            parchment.
+          </p>
+        </Chapter>
+      </div>
+
+      <section id="coffee" className="relative bg-white">
+        <div className="wrap py-20 lg:py-28">
+          <h2 className="title-xl max-w-[14ch]">The next part is yours</h2>
+          <p className="lede mt-6 max-w-xl">Take it green and roast it yourself, or have it roasted and ready to grind.</p>
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {coffees.map((coffee) => (
+              <ProductCard key={coffee.slug} coffee={coffee} />
+            ))}
           </div>
-        </InView>
+          <p className="lede mt-12">
+            Buying for a roastery, café or shop?{" "}
+            <Link href="/b2b" className="link font-semibold">
+              Tell us how much you need
+            </Link>
+          </p>
+        </div>
       </section>
     </main>
   );
